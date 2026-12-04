@@ -18,13 +18,23 @@ export default function MarketCards({ markets }) {
         {markets.map((m, i) => (
           <Reveal key={m.slug} delay={i * 0.08}>
             <Link href={`/${m.slug}`} className={`gl-market gl-market--${m.slug}`}>
-              <span className="gl-market__flag"><Flag code={m.flag} size={52} /></span>
-              <span className="gl-market__eyebrow">{m.eyebrow}</span>
-              <strong className="gl-market__title">{m.h1.join(' ')}</strong>
+              <span className="gl-market__code" aria-hidden="true">{m.flag.toUpperCase()}</span>
+              <span className="gl-market__head">
+                <Flag code={m.flag} size={44} />
+                <span>
+                  <span className="gl-market__country">{m.country}</span>
+                  <span className="gl-market__eyebrow">{m.eyebrow}</span>
+                </span>
+              </span>
+              <strong className="gl-market__title">{m.card}</strong>
+              <span className="gl-market__chips">{m.chips.map((c) => <span key={c}>{c}</span>)}</span>
               <ul className="gl-market__points">
-                {m.points.slice(0, 3).map(([t]) => <li key={t}><Icon name="check" size={14} /> {t}</li>)}
+                {m.points.slice(0, 3).map(([t]) => <li key={t}><Icon name="check" size={12} /> {t}</li>)}
               </ul>
-              <span className="gl-market__go">For {m.name} brands <span aria-hidden="true">↗</span></span>
+              <span className="gl-market__foot">
+                <span className="gl-market__hours"><span className="gl-market__dot" aria-hidden="true" />{m.hours}</span>
+                <span className="gl-market__go">For {m.name} brands <span className="gl-market__arrow" aria-hidden="true">↗</span></span>
+              </span>
             </Link>
           </Reveal>
         ))}
