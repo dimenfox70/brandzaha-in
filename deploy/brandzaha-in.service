@@ -1,0 +1,14 @@
+[Unit]
+Description=BrandZaha global website — brandzaha.in (Next.js)
+After=network.target
+
+[Service]
+WorkingDirectory=__BASE__/current
+Environment=NODE_ENV=production
+Environment=PATH=__NODE_BIN__:/usr/local/bin:/usr/bin:/bin
+ExecStart=__NODE_BIN__/node node_modules/next/dist/bin/next start -H __HOST__ -p __PORT__
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

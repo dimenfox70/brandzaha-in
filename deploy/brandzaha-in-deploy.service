@@ -1,0 +1,12 @@
+[Unit]
+Description=Deploy the latest brandzaha.in website from GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=BASE=__BASE__
+Environment=HOME=/root
+Environment=PATH=__NODE_BIN__:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/bin/bash __BASE__/repo/deploy/deploy.sh
+TimeoutStartSec=30min

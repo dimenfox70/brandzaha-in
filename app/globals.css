@@ -1,0 +1,17 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #0e0d12; color: #f3f1ea; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+.soon { position: relative; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1.1rem; padding: 3rem 1.4rem; text-align: center; overflow: hidden; }
+.soon__glow { position: absolute; inset: auto; width: 70vmax; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(216, 255, 54, .16), rgba(139, 92, 246, .12) 40%, transparent 70%); filter: blur(20px); z-index: -1; animation: drift 12s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate(-10%, -8%); } to { transform: translate(10%, 8%); } }
+.soon__logo { width: min(260px, 60vw); height: auto; margin-bottom: 1rem; }
+.soon__eyebrow { margin: 0; font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: #d8ff36; }
+.soon h1 { margin: 0; max-width: 16ch; font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1.03; letter-spacing: -.02em; }
+.soon h1 span { background: linear-gradient(90deg, #d8ff36, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.soon__lead { margin: 0; max-width: 46ch; color: #b9b6c6; font-size: 1.1rem; line-height: 1.55; }
+.soon__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: .6rem; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: .8rem 1.4rem; border-radius: 100px; background: #d8ff36; color: #111; font-weight: 700; text-decoration: none; transition: transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn--ghost { background: transparent; color: #f3f1ea; border: 1px solid rgba(255, 255, 255, .2); }
+.soon__more { margin-top: 1.2rem; color: #8b889a; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .soon__glow { animation: none; } }
