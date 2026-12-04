@@ -44,7 +44,7 @@ export default function Footer() {
 
         <FooterWordmark />
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {site.name}. All rights reserved. · <Link href="/privacy-policy" className="tlink">Privacy Policy</Link> · Updated <time dateTime={new Date().toISOString().slice(0, 10)}>{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time></span>
+          <span>© {new Date().getFullYear()} {site.name}. All rights reserved. · <Link href="/privacy-policy" className="tlink">Privacy Policy</Link> · <Link href="/copyright" className="tlink">Copyright</Link> · Updated <time dateTime={new Date().toISOString().slice(0, 10)}>{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time></span>
           <span className="footer-founder"><FounderAvatar size={34} /> Founded by <a href={`${site.mainSite}${founder.path}`} className="tlink">{founder.name}</a> · Crafted in Jaipur</span>
         </div>
       </div>
