@@ -3184,3 +3184,4 @@ html[data-theme="dark"] .snote__drop { filter: drop-shadow(0 20px 14px rgba(0, 0
   .ohero__scroll { animation: ohero-fade .8s ease 1s both; }
   body:has(.ohero) .site-header, body:has(.ohero) .chat-fab { animation: none !important; }
 }
+.chain-step__node { color: #4a4a52; } html[data-theme="dark"] .chain-step__node { color: #c9c7d2; }
