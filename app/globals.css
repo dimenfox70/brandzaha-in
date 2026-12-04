@@ -3131,3 +3131,56 @@ html[data-theme="dark"] .snote__drop { filter: drop-shadow(0 20px 14px rgba(0, 0
   }
   .snote.is-in:hover .snote__drop, .snote:focus-within .snote__drop { transform: rotate(0deg) translateY(-8px) scale(1.02); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
 }
+
+/* home: what is BrandZaha + key facts */
+.gl-about__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.6rem, 5vw, 4rem); align-items: start; }
+.gl-about h2 { margin: .4rem 0 1.2rem; }
+.gl-about__lead { font-size: var(--step-1, 1.2rem); line-height: 1.55; color: var(--ink); margin: 0 0 1rem; max-width: 60ch; }
+.gl-about__p { color: var(--ink-dim); line-height: 1.65; margin: 0 0 .9rem; max-width: 62ch; }
+.gl-facts { margin: 0; padding: .6rem 1.4rem; border-radius: 24px; display: grid; }
+.gl-facts__row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.gl-facts__row:last-child { border-bottom: 0; }
+.gl-facts dt { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); padding-top: .15rem; }
+.gl-facts dd { margin: 0; color: var(--ink); line-height: 1.45; }
+
+/* home: ways to work, as a comparison table */
+.gl-table-wrap { border-radius: 26px; overflow: hidden; padding: .4rem 1.2rem; }
+.gl-table { width: 100%; border-collapse: collapse; text-align: left; }
+.gl-table th, .gl-table td { padding: 1.1rem .9rem; vertical-align: top; line-height: 1.5; border-bottom: 1px solid var(--line); }
+.gl-table tbody tr:last-child th, .gl-table tbody tr:last-child td { border-bottom: 0; }
+.gl-table thead th { font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); font-weight: 700; padding-block: 1rem .8rem; }
+.gl-table tbody th { font-size: var(--step-0); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.gl-table td { color: var(--ink-dim); }
+.gl-table tbody tr { transition: background .25s var(--ease); }
+.gl-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.gl-table__icon { display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: .7rem; border-radius: 10px; background: var(--accent); color: #111; vertical-align: middle; }
+
+/* closing call to action with the quick form */
+.gl-cta__form { position: relative; z-index: 1; }
+.gl-cta__form .stack { gap: .8rem; }
+.gl-cta__alt { margin: .8rem 0 0; }
+@media (max-width: 899px) {
+  .gl-about__grid { grid-template-columns: 1fr; }
+  .gl-table thead { display: none; }
+  .gl-table, .gl-table tbody, .gl-table tr, .gl-table th, .gl-table td { display: block; }
+  .gl-table tr { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .gl-table tbody tr:last-child { border-bottom: 0; }
+  .gl-table th, .gl-table td { padding: .25rem 0; border: 0; white-space: normal; }
+  .gl-table td:nth-of-type(1)::before { content: "Best for: "; font-weight: 700; color: var(--ink); }
+}
+
+/* =============================================================
+   brandzaha.in: faster hero for page-speed (LCP). The cards still deal in,
+   but the words are on screen from the first paint and only rise into place
+   (no fade from invisible), and everything settles within ~1.5 s.
+   ============================================================= */
+@keyframes rise-in { from { transform: translateY(.35em); } to { transform: none; } }
+@keyframes rise-in-px { from { transform: translateY(16px); } to { transform: none; } }
+.ohero { --deal-start: .05s; --deal: 30ms; --deal-dur: .8s; --zoom-at: .5s; --zoom-dur: 1.1s; --text-at: .1s; --spin-at: 1.4s; }
+@media (prefers-reduced-motion: no-preference) {
+  .ohero .st--hero .st__w { animation: rise-in .8s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * .05s) both; }
+  .ohero__top, .ohero__right, .ohero .rv, .ohero .rv.rv { animation: rise-in-px .8s cubic-bezier(.22, 1, .36, 1) .1s both; animation-timeline: auto; }
+  .orbit__count { animation: ohero-fade .8s ease .3s both; }
+  .ohero__scroll { animation: ohero-fade .8s ease 1s both; }
+  body:has(.ohero) .site-header, body:has(.ohero) .chat-fab { animation: none !important; }
+}

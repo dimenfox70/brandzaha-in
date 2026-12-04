@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ChromeGate from '@/components/ChromeGate';
 import DeferredChrome from '@/components/DeferredChrome';
+import AgentTools from '@/components/AgentTools';
 
 const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-anton', display: 'swap' });
 const epilogue = Epilogue({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700', '800'], variable: '--font-epilogue', display: 'swap' });
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
           {children}
           <ChromeGate><Footer /></ChromeGate>
         <ChromeGate><DeferredChrome /></ChromeGate>
+        <AgentTools />
       </body>
     </html>
   );

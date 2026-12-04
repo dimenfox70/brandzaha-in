@@ -19,7 +19,8 @@ const ringSrc = (p) => {
 
 // Other landing pages (e.g. /grow) reuse the same ring and pass their own words and buttons.
 export default function OrbitHero({ projects = [], reviews = null, eyebrow, title, titleId = 'brandzaha', lead, ctas, assure, proofHref = '#what-clients-say' }) {
-  const shots = projects.filter((p) => p.thumb || p.image).map((p) => ({ src: ringSrc(p), title: p.title }));
+  const smOf = (src) => { const sm = src.replace(/\.webp$/, '-sm.webp'); return sm !== src && fs.existsSync(path.join(process.cwd(), 'public', sm)) ? sm : null; };
+  const shots = projects.filter((p) => p.thumb || p.image).map((p) => { const src = ringSrc(p); return { src, sm: smOf(src), title: p.title }; });
   // Enough cards to close the ring: repeat the client list.
   const cards = [];
   for (let i = 0; shots.length && cards.length < 13; i++) cards.push(shots[i % shots.length]);
@@ -37,7 +38,7 @@ export default function OrbitHero({ projects = [], reviews = null, eyebrow, titl
             {reviews?.rating ? (
               <a className="hero-proof" href={proofHref} aria-label={`Rated ${reviews.rating.toFixed(1)} out of 5 on Google${reviews.count ? ` from ${reviews.count} reviews` : ''}. Read the reviews.`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="hero-proof__g" src="/google-g.webp" width={22} height={22} alt="" aria-hidden="true" />
+                <img className="hero-proof__g" src="/google-g.webp" width={22} height={22} loading="lazy" alt="" aria-hidden="true" />
                 <span className="hero-proof__stars" aria-hidden="true">★★★★★</span>
                 <strong>{reviews.rating.toFixed(1)}</strong>
                 {reviews.count ? <span className="hero-proof__count">· {reviews.count} Google reviews</span> : null}

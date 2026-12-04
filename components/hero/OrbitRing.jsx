@@ -62,7 +62,7 @@ export default function OrbitRing({ cards = [], total = 0 }) {
                 <div className="orbit__face">
                   <div className="orbit__screen">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.src} alt="" width={640} height={400} decoding="async" onLoad={() => setLoaded((v) => v + 1)} />
+                    <img src={c.src} srcSet={c.sm ? `${c.sm} 320w, ${c.src} 640w` : undefined} sizes="(max-width: 699px) 22vw, 15vw" alt="" width={640} height={400} loading="lazy" decoding="async" onLoad={() => setLoaded((v) => v + 1)} />
                   </div>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
-import { homeFaq, globalSteps, engagementModels, markets } from '@/lib/global';
+import { homeFaq, globalSteps, engagementModels, markets, about } from '@/lib/global';
 import { homePageSchema } from '@/lib/schema';
 import { getProjects } from '@/lib/content';
 import { servicePages, serviceHref } from '@/lib/servicePages';
@@ -19,7 +19,7 @@ import MarketCards from '@/components/global/MarketCards';
 import BookCta from '@/components/global/BookCta';
 
 const HOME_TITLE = `${site.name} — ${site.tagline}`;
-const HOME_DESC = 'BrandZaha builds Shopify stores, websites, brands, Google & Meta campaigns and AI automation for businesses in the UAE, the US and worldwide. Free plan and quote.';
+const HOME_DESC = 'BrandZaha builds Shopify stores, websites, brands, Google & Meta ads and AI automation for businesses in the UAE, the US and worldwide. Free plan & quote.';
 
 export const metadata = { alternates: { canonical: '/' } };
 // Re-read Google reviews at least hourly.
@@ -40,6 +40,23 @@ export default async function Home() {
 
       {/* MARKETS — UAE and USA */}
       <MarketCards markets={[markets.uae, markets.usa]} />
+
+      {/* WHAT IS BRANDZAHA — the plain answer, plus key facts */}
+      <section className="section wrap gl-about" aria-labelledby="what-is-brandzaha">
+        <div className="gl-about__grid">
+          <div>
+            <div className="eyebrow"><Reveal as="span">About us</Reveal></div>
+            <h2 className="h2" id="what-is-brandzaha"><SplitText text={about.q} /></h2>
+            <Reveal as="p" className="gl-about__lead">{about.a}</Reveal>
+            {about.more.map((t) => <Reveal as="p" key={t} className="gl-about__p">{t}</Reveal>)}
+          </div>
+          <Reveal as="dl" className="gl-facts glass" delay={0.1}>
+            {about.facts.map(([k, v]) => (
+              <div key={k} className="gl-facts__row"><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
 
       {/* SERVICES */}
       <section className="section wrap svc-index" aria-labelledby="our-services">
@@ -72,15 +89,23 @@ export default async function Home() {
             <h2 className="h2 sec-head__title" id="ways-to-work"><SplitText text="Pick the model that fits." /></h2>
           </div>
         </div>
-        <ul className="gl-models">
-          {engagementModels.map((m, i) => (
-            <Reveal as="li" key={m.title} delay={i * 0.06} className="gl-model glass">
-              <span className="gl-model__icon" aria-hidden="true"><Icon name={m.icon} size={22} /></span>
-              <h3>{m.title}</h3>
-              <p>{m.text}</p>
-            </Reveal>
-          ))}
-        </ul>
+        <Reveal className="gl-table-wrap glass">
+          <table className="gl-table">
+            <caption className="sr-only">Ways to work with BrandZaha</caption>
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col">Best for</th><th scope="col">How it works</th></tr>
+            </thead>
+            <tbody>
+              {engagementModels.map((m) => (
+                <tr key={m.title}>
+                  <th scope="row"><span className="gl-table__icon" aria-hidden="true"><Icon name={m.icon} size={18} /></span>{m.title}</th>
+                  <td>{m.best}</td>
+                  <td>{m.how}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
       </section>
 
       {/* HOW IT WORKS — 4 steps on the scroll chain */}
@@ -88,7 +113,7 @@ export default async function Home() {
         <div className="sec-head">
           <div>
             <div className="eyebrow"><Reveal as="span">How it works</Reveal></div>
-            <h2 className="h2 sec-head__title" id="how-to-start"><SplitText text="From first call to launch." /></h2>
+            <h2 className="h2 sec-head__title" id="how-to-start"><SplitText text="How to start a project with BrandZaha." /></h2>
           </div>
         </div>
         <StepsChain>
@@ -137,7 +162,7 @@ export default async function Home() {
         <FaqNotes items={homeFaq} />
       </section>
 
-      <BookCta />
+      <BookCta form />
     </main>
   );
 }

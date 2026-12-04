@@ -13,13 +13,21 @@ export default function WaveField({ className = '' }) {
     let disposed = false;
     let cleanup = () => {};
 
+    // Start after the page has loaded and the browser is idle, so the wave never
+    // competes with the first paint or the first tap.
+    const idle = () => new Promise((resolve) => {
+      const go = () => (window.requestIdleCallback || ((cb) => setTimeout(cb, 300)))(resolve, { timeout: 3000 });
+      if (document.readyState === 'complete') setTimeout(go, 600); else window.addEventListener('load', () => setTimeout(go, 600), { once: true });
+    });
     (async () => {
+      await idle();
+      if (disposed) return;
       const THREE = await import('three');
       if (disposed) return;
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const small = window.innerWidth < 700;
-      const COLS = small ? 90 : 170;
-      const ROWS = small ? 50 : 80;
+      const COLS = small ? 70 : 170;
+      const ROWS = small ? 40 : 80;
 
       const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));

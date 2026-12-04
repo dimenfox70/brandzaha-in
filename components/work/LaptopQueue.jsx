@@ -19,9 +19,12 @@ function Laptop({ p, full, hidden }) {
   // share of the image that scrolls past the 16:10 screen, and how long that takes
   const f = Math.max(0, 1 - (0.625 * shot.w) / shot.h);
   const dur = 6 + (shot.h / shot.w) * 2.6;
+  // The second copy (only there to make the loop seamless) has no link, so it is never focusable.
+  const Tag = hidden ? 'div' : 'a';
+  const linkProps = hidden ? {} : { href: `https://brandzaha.com/work/${p.slug}`, 'aria-label': `${p.title}: ${p.tag}. Open the case study` };
   return (
     <li className="lq__item" aria-hidden={hidden || undefined}>
-      <a href={`https://brandzaha.com/work/${p.slug}`} className="mbp" tabIndex={hidden ? -1 : undefined} aria-label={`${p.title}: ${p.tag}. Open the case study`}>
+      <Tag className="mbp" {...linkProps}>
         <span className="mbp__lid">
           <span className="mbp__screen">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -35,7 +38,7 @@ function Laptop({ p, full, hidden }) {
           <span>{p.tag}</span>
           <em>View case ↗</em>
         </span>
-      </a>
+      </Tag>
     </li>
   );
 }
