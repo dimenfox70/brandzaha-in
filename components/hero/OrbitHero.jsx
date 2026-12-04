@@ -7,6 +7,7 @@ import Magnetic from '@/components/Magnetic';
 import SplitText from '@/components/SplitText';
 import Reveal from '@/components/Reveal';
 import OrbitRing from './OrbitRing';
+import WaveField from './WaveField';
 
 // Home hero: a ring of client website home pages turning slowly around the BrandZaha mark,
 // with the headline and the two next steps over it. Pure CSS 3D (crisp images, no WebGL);
@@ -26,6 +27,7 @@ export default function OrbitHero({ projects = [], reviews = null, eyebrow, titl
   return (
     <section className="ohero" aria-label="Introduction">
       <div className="ohero__sky" aria-hidden="true" />
+      <WaveField />
       <OrbitRing cards={cards} total={200} />
 
       <div className="ohero__content wrap">

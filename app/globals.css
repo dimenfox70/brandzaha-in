@@ -3011,3 +3011,17 @@ html[data-theme="dark"] .field select { background-image: url("data:image/svg+xm
   .gl-markets__grid, .gl-proof, .gl-cta, .gl-svc { grid-template-columns: 1fr; }
   .gl-cta__actions { justify-content: flex-start; }
 }
+
+/* three.js wave of dots behind the hero ring (components/hero/WaveField.jsx) */
+.wavefield {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 18%, #000 55%, #000 92%, transparent);
+  mask-image: linear-gradient(to bottom, transparent 18%, #000 55%, #000 92%, transparent);
+  animation: wavefield-in 1.6s var(--ease) 1.4s both;
+}
+.wavefield canvas { display: block; width: 100%; height: 100%; }
+@keyframes wavefield-in { from { opacity: 0; transform: translateY(30px); } }
+@media (prefers-reduced-motion: reduce) { .wavefield { animation: none; } }
+.gl-cta { position: relative; overflow: hidden; isolation: isolate; }
+.gl-cta > :not(.wavefield) { position: relative; z-index: 1; }
+.wavefield--cta { z-index: 0; opacity: .55; animation: none; -webkit-mask-image: linear-gradient(to bottom, transparent 5%, #000 70%); mask-image: linear-gradient(to bottom, transparent 5%, #000 70%); }

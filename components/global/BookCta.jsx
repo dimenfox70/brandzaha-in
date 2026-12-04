@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { site } from '@/lib/site';
 import Icon from '@/components/Icon';
 import Magnetic from '@/components/Magnetic';
+import WaveField from '@/components/hero/WaveField';
 
 // Closing call to action used at the end of brandzaha.in pages.
 export default function BookCta({ title = 'Let’s plan your project.', text = 'Tell us what you need. We reply within one business day with a plan and a quote, and nothing starts until you approve it.' }) {
@@ -9,6 +10,7 @@ export default function BookCta({ title = 'Let’s plan your project.', text = '
   return (
     <section className="section wrap" aria-labelledby="book-cta">
       <div className="gl-cta glass">
+        <WaveField className="wavefield--cta" />
         <div>
           <div className="eyebrow"><span>Free plan &amp; quote</span></div>
           <h2 className="h2" id="book-cta">{title}</h2>
