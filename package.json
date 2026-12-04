@@ -1,18 +1,25 @@
 {
   "name": "brandzaha-in",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "description": "BrandZaha global website (brandzaha.in) — Next.js",
   "scripts": {
-    "dev": "next dev -p 3020",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0",
+    "@elevenlabs/client": "^1.37.1",
+    "framer-motion": "^11.11.9",
+    "lenis": "^1.1.16",
     "next": "^14.2.35",
+    "nodemailer": "^10.3.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "sharp": "^0.33.5",
+    "three": "^0.186.1"
   },
   "devDependencies": {
     "eslint": "^8.57.1",

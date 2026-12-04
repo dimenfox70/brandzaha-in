@@ -5,3 +5,7 @@ out/
 .DS_Store
 *.log
 npm-debug.log*
+.vercel
+
+# Content edited in /admin when running locally (on the server it lives in shared/content)
+.content/
