@@ -22,7 +22,7 @@ export default function OrbitHero({ projects = [], reviews = null, eyebrow, titl
   const shots = projects.filter((p) => p.thumb || p.image).map((p) => ({ src: ringSrc(p), title: p.title }));
   // Enough cards to close the ring: repeat the client list.
   const cards = [];
-  for (let i = 0; shots.length && cards.length < 20; i++) cards.push(shots[i % shots.length]);
+  for (let i = 0; shots.length && cards.length < 13; i++) cards.push(shots[i % shots.length]);
 
   return (
     <section className="ohero" aria-label="Introduction">

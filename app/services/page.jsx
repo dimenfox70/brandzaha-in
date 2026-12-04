@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { site } from '@/lib/site';
 import { breadcrumbSchema } from '@/lib/schema';
 import { servicePages } from '@/lib/servicePages';
@@ -6,6 +5,7 @@ import Reveal from '@/components/Reveal';
 import SplitText from '@/components/SplitText';
 import Icon from '@/components/Icon';
 import BookCta from '@/components/global/BookCta';
+import ServiceNotes from '@/components/global/ServiceNotes';
 
 const TITLE = 'Services: Shopify, Websites, Branding, Ads, SEO & AI';
 const DESC = 'Shopify development, websites and web apps, branding, Google & Meta ads, social media, SEO, AI chatbots, mobile apps, white-label development and dedicated developers for UAE and US brands.';
@@ -39,22 +39,7 @@ export default function Services() {
       </section>
 
       <section className="section wrap" aria-label="All services">
-        <div className="gl-svc-list">
-          {servicePages.map((s, i) => (
-            <article key={s.slug} id={s.slug} className="gl-svc glass" aria-labelledby={`${s.slug}-h`}>
-              <div className="gl-svc__head">
-                <span className="gl-svc__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="gl-svc__icon" aria-hidden="true"><Icon name={s.icon} size={24} /></span>
-                <h2 id={`${s.slug}-h`}>{s.title}</h2>
-                <p>{s.intro}</p>
-                <Link href="/contact" className="btn gl-svc__btn"><span className="btn__label">Get a quote</span> <span className="btn__arrow" aria-hidden="true">↗</span></Link>
-              </div>
-              <ul className="gl-svc__items">
-                {s.items.map((t) => <li key={t}><Icon name="check" size={14} /><span>{t}</span></li>)}
-              </ul>
-            </article>
-          ))}
-        </div>
+        <ServiceNotes services={servicePages} />
       </section>
 
       <BookCta />

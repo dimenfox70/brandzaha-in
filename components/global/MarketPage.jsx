@@ -12,6 +12,7 @@ import FaqNotes from '@/components/FaqNotes';
 import LaptopQueue from '@/components/work/LaptopQueue';
 import ChatWall from '@/components/ChatWall';
 import BookCta from './BookCta';
+import Flag from './Flag';
 
 // /uae and /usa: the home page's hero ring, then everything a buyer in that market asks first.
 export default async function MarketPage({ m }) {
@@ -40,7 +41,7 @@ export default async function MarketPage({ m }) {
         reviews={reviews}
         proofHref="#client-words"
         titleId={`${m.slug}-title`}
-        eyebrow={<><span aria-hidden="true">{m.flag}</span> {m.eyebrow}</>}
+        eyebrow={<><Flag code={m.flag} size={22} className="flag--inline" /> {m.eyebrow}</>}
         title={(
           <>
             <SplitText hero text={m.h1[0]} />{' '}<br />

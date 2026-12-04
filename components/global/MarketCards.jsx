@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Reveal from '@/components/Reveal';
 import SplitText from '@/components/SplitText';
 import Icon from '@/components/Icon';
+import Flag from './Flag';
 
 // Two doors on the home page: one for UAE brands, one for US brands & agencies.
 export default function MarketCards({ markets }) {
@@ -17,7 +18,7 @@ export default function MarketCards({ markets }) {
         {markets.map((m, i) => (
           <Reveal key={m.slug} delay={i * 0.08}>
             <Link href={`/${m.slug}`} className={`gl-market gl-market--${m.slug}`}>
-              <span className="gl-market__flag" aria-hidden="true">{m.flag}</span>
+              <span className="gl-market__flag"><Flag code={m.flag} size={52} /></span>
               <span className="gl-market__eyebrow">{m.eyebrow}</span>
               <strong className="gl-market__title">{m.h1.join(' ')}</strong>
               <ul className="gl-market__points">

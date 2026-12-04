@@ -58,13 +58,12 @@ export default function OrbitRing({ cards = [], total = 0 }) {
             {cards.map((c, i) => (
               // --o = order of arrival: dealt along the arch from the left leg to the right one
               <div key={i} className="orbit__card" style={{ '--i': i, '--o': Math.round(((i / cards.length + 0.25) % 1) * cards.length) }}>
-                {/* a glass laptop: bezel + camera, the site on its screen, a thin base below */}
+                {/* a clean rounded screen card: the client's site, edge to edge */}
                 <div className="orbit__face">
                   <div className="orbit__screen">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={c.src} alt="" width={640} height={400} decoding="async" onLoad={() => setLoaded((v) => v + 1)} />
                   </div>
-                  <span className="orbit__base" />
                 </div>
               </div>
             ))}

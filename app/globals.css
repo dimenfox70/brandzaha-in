@@ -3047,3 +3047,87 @@ html:not([data-theme="dark"]) .ohero__sky {
     radial-gradient(40% 35% at 80% 18%, rgba(216, 255, 54, .14), transparent 70%);
 }
 html:not([data-theme="dark"]) .ohero__sky::after { opacity: .25; }
+
+/* =============================================================
+   brandzaha.in hero ring: clean rounded screen cards with space between them
+   (13 cards so neighbours never cut through each other in 3D)
+   ============================================================= */
+.ohero { --cw: clamp(130px, 14vw, 250px); --ch: calc(var(--cw) * .64); }
+.orbit__card { border-radius: clamp(10px, 1.1vw, 16px); }
+.orbit__face {
+  padding: 0; overflow: hidden; border-radius: inherit;
+  background: #0d0d12; border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 0 0 1px rgba(20, 16, 40, .08), 0 26px 50px -22px rgba(28, 18, 60, .55), 0 6px 14px -8px rgba(28, 18, 60, .3);
+}
+.orbit__face::before { display: none; }
+.orbit__face::after { /* soft glass sheen across the screen */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 38%);
+}
+.orbit__screen { border-radius: 0; box-shadow: none; }
+.orbit__base { display: none; }
+html[data-theme="dark"] .orbit__face { background: #0d0d12; border-color: rgba(255, 255, 255, .16); box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .85); }
+@media (max-width: 699px) { .ohero { --cw: clamp(96px, 22vw, 180px); } }
+.flag { display: inline-block; flex: none; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 4px 10px -4px rgba(0, 0, 0, .3); }
+.gl-market__flag { line-height: 0; }
+.flag--inline { vertical-align: -0.15em; margin-right: .35em; border-radius: 2px; }
+
+/* =============================================================
+   /services — sticky notes
+   ============================================================= */
+.snotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3.4vw, 3rem) clamp(1.2rem, 2.4vw, 2rem); padding: 1.2rem .4rem 2rem; }
+@media (max-width: 1100px) { .snotes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .snotes { grid-template-columns: 1fr; gap: 2.2rem; padding-inline: .6rem; } }
+.snote { position: relative; scroll-margin-top: calc(var(--header-h, 72px) + 2.5rem); }
+.snote__drop {
+  position: relative; height: 100%; transform: rotate(var(--tilt));
+  /* lifted bottom corners: the shadow is deepest at the bottom, like a real sticky note */
+  filter: drop-shadow(0 18px 12px rgba(40, 32, 10, .16)) drop-shadow(0 3px 3px rgba(40, 32, 10, .08));
+}
+.snote__paper {
+  position: relative; height: 100%; display: flex; flex-direction: column; gap: .7rem;
+  padding: 1.6rem 1.4rem 1.4rem; color: #1d1b16;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .05) 0, rgba(0, 0, 0, 0) 2.2rem),   /* the glued strip at the top */
+    linear-gradient(160deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 45%),
+    var(--paper);
+  border-radius: 2px 2px 4px 22px / 2px 2px 4px 14px;  /* bottom-left corner curls */
+}
+.snote__paper::after { /* curled corner shade */
+  content: ""; position: absolute; left: 0; bottom: 0; width: 2.4rem; height: 2.4rem; pointer-events: none;
+  background: linear-gradient(45deg, rgba(0, 0, 0, .1), rgba(0, 0, 0, 0) 60%); border-bottom-left-radius: 22px 14px;
+}
+/* a pin on some notes, tape on others */
+.snote__drop::before {
+  content: ""; position: absolute; z-index: 2; top: -.7rem; left: 50%; width: 5rem; height: 1.4rem;
+  transform: translateX(-50%) rotate(calc(var(--tilt) * -1.6));
+  background: rgba(255, 255, 255, .55); border-left: 1px dashed rgba(0, 0, 0, .12); border-right: 1px dashed rgba(0, 0, 0, .12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+.snote--1 .snote__drop::before {
+  width: 18px; height: 18px; top: -.45rem; border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8fa3, #d0244a 60%, #8c0f2b);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, .35);
+}
+.snote--2 .snote__drop::before { left: 22%; transform: translateX(-50%) rotate(-28deg); }
+.snote__top { display: flex; align-items: center; justify-content: space-between; }
+.snote__icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: rgba(255, 255, 255, .7); color: #1d1b16; box-shadow: 0 1px 0 rgba(0, 0, 0, .06); }
+.snote__num { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: rgba(29, 27, 22, .2); }
+.snote h2 { margin: .2rem 0 0; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.2; color: #15130e; }
+.snote p { margin: 0; font-size: .93rem; line-height: 1.55; color: #4a463d; }
+.snote ul { list-style: none; margin: .2rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.snote li { display: flex; gap: .5rem; align-items: flex-start; font-size: .88rem; line-height: 1.4; color: #2e2b24; }
+.snote li svg { flex: none; margin-top: .2em; color: #3f6b00; }
+.snote__cta { margin-top: auto; padding-top: .8rem; align-self: flex-start; font-weight: 700; color: #15130e; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; text-decoration-color: rgba(21, 19, 14, .3); }
+.snote__cta:hover { text-decoration-color: #15130e; }
+html[data-theme="dark"] .snote__drop { filter: drop-shadow(0 20px 14px rgba(0, 0, 0, .6)); }
+
+/* drop in from above, swing, settle */
+@media (prefers-reduced-motion: no-preference) {
+  .snotes--js .snote__drop { opacity: 0; transform: translateY(-90px) rotate(calc(var(--tilt) * -4)) scale(.92); }
+  .snotes--js .snote.is-in .snote__drop {
+    opacity: 1; transform: rotate(var(--tilt));
+    transition: opacity .3s ease calc(var(--col) * 110ms), transform .9s cubic-bezier(.25, 1.6, .45, 1) calc(var(--col) * 110ms);
+  }
+  .snote.is-in:hover .snote__drop, .snote:focus-within .snote__drop { transform: rotate(0deg) translateY(-8px) scale(1.02); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+}
