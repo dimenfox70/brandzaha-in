@@ -21,9 +21,11 @@ const ringSrc = (p) => {
 export default function OrbitHero({ projects = [], reviews = null, eyebrow, title, titleId = 'brandzaha', lead, ctas, assure, proofHref = '#what-clients-say' }) {
   const smOf = (src) => { const sm = src.replace(/\.webp$/, '-sm.webp'); return sm !== src && fs.existsSync(path.join(process.cwd(), 'public', sm)) ? sm : null; };
   const shots = projects.filter((p) => p.thumb || p.image).map((p) => { const src = ringSrc(p); return { src, sm: smOf(src), title: p.title }; });
-  // Enough cards to close the ring: repeat the client list.
-  const cards = [];
-  for (let i = 0; shots.length && cards.length < 13; i++) cards.push(shots[i % shots.length]);
+  // One card per client site (no site twice side by side). With few clients, repeat the
+  // whole list so the ring still closes; whole rounds keep neighbours different.
+  const unique = shots.filter((sh, i) => shots.findIndex((o) => o.src === sh.src) === i);
+  const rounds = unique.length ? Math.ceil(10 / unique.length) : 0;
+  const cards = Array.from({ length: unique.length * rounds }, (_, i) => unique[i % unique.length]);
 
   return (
     <section className="ohero" aria-label="Introduction">

@@ -1,19 +1,9 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { uploadsDir } from '@/lib/content';
+import { fullPages } from '@/lib/fullpage';
 
 // "Work that speaks louder than decks": a queue of MacBooks that keeps running like a news
 // ticker. Each screen slowly scrolls through the client's whole home page (full-page
 // screenshots made by scripts/capture-fullpage.mjs, saved in uploads/fullpage/). Until a
 // full page exists for a brand, its laptop shows the regular website screenshot.
-function fullPages() {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(uploadsDir(), 'fullpage', 'manifest.json'), 'utf8'));
-  } catch {
-    return {};
-  }
-}
-
 function Laptop({ p, full, hidden }) {
   const shot = full ? { src: `/uploads/fullpage/${full.file}?v=${encodeURIComponent(full.at || 1)}`, w: full.w, h: full.h } : { src: p.image || p.thumb, w: 1440, h: 900 };
   // share of the image that scrolls past the 16:10 screen, and how long that takes

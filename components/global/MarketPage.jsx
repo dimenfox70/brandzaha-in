@@ -13,6 +13,7 @@ import LaptopQueue from '@/components/work/LaptopQueue';
 import ChatWall from '@/components/ChatWall';
 import BookCta from './BookCta';
 import Flag from './Flag';
+import DeviceShowcase from './DeviceShowcase';
 
 // /uae and /usa: the home page's hero ring, then everything a buyer in that market asks first.
 export default async function MarketPage({ m }) {
@@ -74,16 +75,16 @@ export default async function MarketPage({ m }) {
       {/* A REAL CLIENT IN THIS MARKET (only when there is one) */}
       {m.proof && proofProject && (
         <section className="section wrap" aria-labelledby={`${m.slug}-proof`}>
-          <a href={`${site.mainSite}/work/${proofProject.slug}`} className="gl-proof glass">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={proofProject.image} alt={`${proofProject.title} website`} width="1440" height="900" loading="lazy" decoding="async" />
+          <div className="gl-proof glass">
+            <DeviceShowcase project={proofProject} />
             <div>
               <div className="eyebrow"><span>{m.proof.label}</span></div>
               <h2 className="h2" id={`${m.slug}-proof`}>{m.proof.name}</h2>
               <p>{m.proof.text}</p>
-              <span className="tlink">Read the case study ↗</span>
+              <a href={`${site.mainSite}/work/${proofProject.slug}`} className="tlink">Read the case study ↗</a>
+              {proofProject.liveUrl && <> · <a href={proofProject.liveUrl} className="tlink" target="_blank" rel="noopener noreferrer">Visit the live site ↗</a></>}
             </div>
-          </a>
+          </div>
         </section>
       )}
 
