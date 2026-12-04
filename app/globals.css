@@ -3025,3 +3025,25 @@ html[data-theme="dark"] .field select { background-image: url("data:image/svg+xm
 .gl-cta { position: relative; overflow: hidden; isolation: isolate; }
 .gl-cta > :not(.wavefield) { position: relative; z-index: 1; }
 .wavefield--cta { z-index: 0; opacity: .55; animation: none; -webkit-mask-image: linear-gradient(to bottom, transparent 5%, #000 70%); mask-image: linear-gradient(to bottom, transparent 5%, #000 70%); }
+
+/* =============================================================
+   brandzaha.in — calm off-white look (light theme)
+   ============================================================= */
+:root {
+  --bg:   #f7f5f0;   /* warm ivory */
+  --bg-2: #f1eee7;
+  --bg-3: #fbfaf7;
+}
+/* softer colour fields: a whisper of lime and lilac instead of bright blobs */
+html:not([data-theme="dark"]) body::before {
+  background:
+    radial-gradient(40vw 40vw at 90% 4%, rgba(216, 255, 54, .14), transparent 70%),
+    radial-gradient(36vw 36vw at 2% 46%, rgba(170, 150, 255, .08), transparent 70%),
+    radial-gradient(30vw 30vw at 74% 82%, rgba(255, 214, 180, .10), transparent 70%);
+}
+html:not([data-theme="dark"]) .ohero__sky {
+  background:
+    radial-gradient(60% 50% at 50% 42%, rgba(182, 92, 255, .06), transparent 70%),
+    radial-gradient(40% 35% at 80% 18%, rgba(216, 255, 54, .14), transparent 70%);
+}
+html:not([data-theme="dark"]) .ohero__sky::after { opacity: .25; }

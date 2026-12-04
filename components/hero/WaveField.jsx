@@ -77,11 +77,11 @@ export default function WaveField({ className = '' }) {
             float r = length(c);
             if (r > 0.5) discard;
             float soft = smoothstep(0.5, 0.0, r);
-            vec3 lime = mix(vec3(0.42, 0.55, 0.0), vec3(0.85, 1.0, 0.21), uDark);
-            vec3 violet = mix(vec3(0.42, 0.25, 0.85), vec3(0.65, 0.55, 1.0), uDark);
+            vec3 lime = mix(vec3(0.36, 0.42, 0.18), vec3(0.85, 1.0, 0.21), uDark);
+            vec3 violet = mix(vec3(0.45, 0.38, 0.62), vec3(0.65, 0.55, 1.0), uDark);
             vec3 col = mix(lime, violet, smoothstep(0.15, 0.85, vX));
             float depth = smoothstep(-8.0, 3.0, vZ);           // far rows fade out
-            float a = soft * clamp(0.55 + vH * 0.7, 0.2, 1.0) * depth * mix(0.75, 1.0, uDark) * uFade;
+            float a = soft * clamp(0.55 + vH * 0.7, 0.2, 1.0) * depth * mix(0.55, 1.0, uDark) * uFade;
             gl_FragColor = vec4(col, a);
           }`,
       });

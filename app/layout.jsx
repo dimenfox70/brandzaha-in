@@ -25,7 +25,7 @@ export const metadata = {
 
 const THEME_SCRIPT = `try{var t=localStorage.getItem('bz-theme');if(t==='dark'){var d=document.documentElement;d.dataset.theme='dark';d.style.colorScheme='dark';}}catch(e){}`;
 
-export const viewport = { themeColor: '#f5f3ee', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport = { themeColor: '#f7f5f0', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function RootLayout({ children }) {
   return (
