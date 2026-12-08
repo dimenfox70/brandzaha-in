@@ -123,7 +123,7 @@ export default async function Home() {
         </StepsChain>
       </section>
 
-      <Marquee items={['Shopify', 'Next.js', 'Brand Identity', 'Google Ads', 'Meta Ads', 'SEO', 'AI Chatbots', 'Mobile Apps']} speed={34} />
+      <Marquee items={['AI Agent Systems', 'CRO Websites', 'Meta Ads', 'SEO · AEO · GEO', 'Shopify', 'Social Media', 'Brand Managers', 'AI Chatbots', 'Virtual Try-On']} speed={40} />
 
       {/* WORK — real client sites, case studies on brandzaha.com */}
       <section className="section lq-sec" id="work" aria-labelledby="selected-work">
