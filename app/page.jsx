@@ -37,6 +37,9 @@ export default async function Home() {
       {/* HERO — a curved wall of websites we designed; click any screen to bring it forward */}
       <ScreenWallHero projects={projects} reviews={reviews} proofHref="#client-words" titleId="brandzaha-global" />
 
+      {/* SERVICES TICKER — sits right under the hero */}
+      <Marquee items={['AI Agent Systems', 'CRO Websites', 'Meta Ads', 'SEO · AEO · GEO', 'Shopify', 'Social Media', 'Brand Managers', 'AI Chatbots', 'Virtual Try-On']} speed={40} />
+
       {/* PROOF — clients on the globe (India, Dubai, Spain) */}
       <BrandGlobe projects={projects} />
 
@@ -123,7 +126,6 @@ export default async function Home() {
         </StepsChain>
       </section>
 
-      <Marquee items={['AI Agent Systems', 'CRO Websites', 'Meta Ads', 'SEO · AEO · GEO', 'Shopify', 'Social Media', 'Brand Managers', 'AI Chatbots', 'Virtual Try-On']} speed={40} />
 
       {/* WORK — real client sites, case studies on brandzaha.com */}
       <section className="section lq-sec" id="work" aria-labelledby="selected-work">

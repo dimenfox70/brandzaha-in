@@ -3785,3 +3785,22 @@ body:not(.nav-open):has(.sw) .site-header:not(.is-scrolled) .menu-toggle__bars s
 .sdeck__card:not(.is-front) { filter: saturate(.9) brightness(.92); }
 .sdeck__slot { opacity: calc(1 - var(--abs) * .06); }
 .sdeck__card:not(.is-front) { filter: brightness(.82) saturate(.9); }
+
+/* ticker attached to the bottom of the hero */
+.sw + .marquee { margin-top: 0; }
+
+/* UAE / USA cards: dark green, no border */
+.gl-market, .gl-market--uae, .gl-market--usa {
+  border: 0; color: #f1f5e6;
+  background:
+    radial-gradient(rgba(216, 255, 54, .07) 1px, transparent 1.3px) 0 0 / 7px 7px,
+    linear-gradient(150deg, #1c3a20, #142a18 60%, #10230f);
+}
+.gl-market:hover { box-shadow: 0 34px 60px -30px rgba(10, 30, 12, .6); }
+.gl-market__code { -webkit-text-stroke-color: rgba(216, 255, 54, .14); }
+.gl-market:hover .gl-market__code { -webkit-text-stroke-color: rgba(216, 255, 54, .3); }
+.gl-market__country, .gl-market__title, .gl-market__go { color: #fff; }
+.gl-market__eyebrow, .gl-market__hours { color: rgba(241, 245, 230, .65); }
+.gl-market__points { color: rgba(241, 245, 230, .85); }
+.gl-market__chips span { color: #f1f5e6; background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .12); }
+.gl-market__foot { border-top-color: rgba(255, 255, 255, .1); }
