@@ -3432,3 +3432,15 @@ html[data-theme="dark"] .snote__drop { filter: drop-shadow(0 20px 14px rgba(0, 0
 .sos__phone { padding: 0; background: transparent; border-radius: 17% / 8%; }
 .sos__pscreen { border-radius: 17% / 8%; }
 .sos__island { top: 1.8%; width: 30%; }
+
+/* footer wordmark v2: solid letters with a liquid wave (components/FooterWordmark) */
+.fw__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.fw__line--fill { background: none; -webkit-mask-image: none; mask-image: none; animation: none !important; color: inherit; }
+.fw__line--fill .fw__ch { color: color-mix(in srgb, var(--ink) 92%, transparent); transition: color .35s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.fw__line--fill .fw__ch[data-c="1"] { color: #7b2ff7; }
+.fw__line--fill .fw__ch[data-c="2"] {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(100deg, #7b2ff7, #c03bd8 22%, #ff4f8b 42%, #ffb347 60%, #b8e000 78%, #4aa8ff);
+}
+.fw__line--outline .fw__ch { -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ink) 38%, transparent); }
+.fw__ch { will-change: filter; }
