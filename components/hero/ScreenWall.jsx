@@ -182,8 +182,8 @@ export default function ScreenWall({ items = [], reviews = null, proofHref = '#c
             </a>
           ) : null}
           <div className="sw__ctas">
-            <a href="#book-cta" className="btn"><span className="btn__label">Book a free call</span> <span className="btn__arrow" aria-hidden="true">↗</span></a>
             <a href={wa} className="btn btn--ghost sw__ghost" target="_blank" rel="noopener noreferrer"><span className="btn__label">WhatsApp us</span></a>
+            <a href="#work" className="sw__more">See more work ↓</a>
           </div>
         </div>
 
@@ -197,9 +197,6 @@ export default function ScreenWall({ items = [], reviews = null, proofHref = '#c
           </p>
         </div>
 
-        <button type="button" className="sw__pause" onClick={() => setPlaying((v) => !v)} aria-label={playing ? 'Pause the moving wall' : 'Play the moving wall'}>
-          {playing ? '❚❚' : '▶'}
-        </button>
       </div>
     </section>
   );

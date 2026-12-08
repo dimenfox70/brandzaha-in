@@ -42,7 +42,7 @@ export default function BrandGlobe({ projects = [] }) {
             {listing.map((c) => (
               <li key={c.key}>
                 <span className="globe-sec__pin" aria-hidden="true" />
-                <strong>{c.name}</strong>
+                <span className="globe-sec__city"><strong>{c.name}</strong><em>{c.brands.length} {c.brands.length === 1 ? 'brand' : 'brands'}</em></span>
                 <span className="muted">{c.brands.map((b) => (b.note ? `${b.title} (${b.note})` : b.title)).join(', ')}</span>
               </li>
             ))}

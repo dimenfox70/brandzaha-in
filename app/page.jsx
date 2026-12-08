@@ -126,7 +126,7 @@ export default async function Home() {
       <Marquee items={['Shopify', 'Next.js', 'Brand Identity', 'Google Ads', 'Meta Ads', 'SEO', 'AI Chatbots', 'Mobile Apps']} speed={34} />
 
       {/* WORK — real client sites, case studies on brandzaha.com */}
-      <section className="section lq-sec" aria-labelledby="selected-work">
+      <section className="section lq-sec" id="work" aria-labelledby="selected-work">
         <div className="wrap">
           <div className="sec-head">
             <div>
@@ -156,7 +156,7 @@ export default async function Home() {
         <FaqNotes items={homeFaq} />
       </section>
 
-      <BookCta form />
+      <BookCta />
     </main>
   );
 }
