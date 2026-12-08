@@ -3312,3 +3312,41 @@ html[data-theme="dark"] .snote__drop { filter: drop-shadow(0 20px 14px rgba(0, 0
   .sos__toggle { left: 2%; bottom: calc(10% + .8rem); padding: .3rem .6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sos__phone { animation: none; } }
+
+/* stand-out showcase: MacBook Pro + iPhone look */
+.sos__lid {
+  padding: 1.3% 1.3% 1.5%; border-radius: 16px 16px 5px 5px; background: #050506;
+  box-shadow: 0 0 0 1px #1d1e21 inset, 0 0 0 2px #bfc1c6, 0 0 0 3px #8a8c92, 0 34px 60px -30px rgba(20, 14, 40, .55);
+}
+.sos__lid::before { content: none; }
+.sos__screen { border-radius: 3px 3px 0 0; }
+.sos__cam {
+  position: absolute; z-index: 2; top: 0; left: 50%; width: 9%; aspect-ratio: 9 / 2.6; transform: translateX(-50%);
+  background: #050506; border-radius: 0 0 9px 9px;
+}
+.sos__cam::after { content: ""; position: absolute; top: 34%; left: 50%; width: 9%; aspect-ratio: 1; border-radius: 50%; transform: translateX(-50%); background: radial-gradient(circle at 35% 35%, #2c3a55, #0a0c12 70%); }
+.sos__base {
+  height: clamp(9px, 1.25vw, 16px); margin: 0 -6.5%; border-radius: 2px 2px 14px 14px / 2px 2px 100% 100%;
+  background: linear-gradient(180deg, #f4f5f7 0%, #d7d9dd 30%, #b9bbc0 68%, #8d8f95 100%);
+  box-shadow: 0 1px 0 #fff inset, 0 20px 30px -16px rgba(20, 14, 40, .5);
+}
+.sos__base::before { content: ""; position: absolute; top: 0; left: 6.1%; right: 6.1%; width: auto; height: 22%; transform: none; border-radius: 0 0 3px 3px; background: linear-gradient(180deg, #3a3b3f, #707277); }
+.sos__lip { position: absolute; top: 0; left: 50%; width: 13%; height: 42%; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: linear-gradient(180deg, #9a9ca2, #c9cbd0); }
+
+.sos__phone {
+  padding: 2.4%; border-radius: 17% / 8%; background: #050506;
+  box-shadow: 0 0 0 1px #1c1c1e inset, 0 0 0 2px #a49f96, 0 0 0 3.5px #66625b, 0 34px 50px -20px rgba(20, 14, 40, .65);
+}
+.sos__notch { display: none; }
+.sos__pscreen { border-radius: 14.5% / 6.8%; }
+.sos__island { position: absolute; z-index: 3; top: 3%; left: 50%; width: 31%; aspect-ratio: 3.3 / 1; transform: translateX(-50%); border-radius: 100px; background: #000; }
+.sos__island::after { content: ""; position: absolute; top: 50%; right: 12%; width: 18%; aspect-ratio: 1; border-radius: 50%; transform: translateY(-50%); background: radial-gradient(circle at 35% 35%, #26324a, #050608 70%); }
+.sos__btn { position: absolute; z-index: -1; width: 2.4%; border-radius: 2px; background: linear-gradient(90deg, #5d5952, #b2ada3 60%, #7d786f); }
+.sos__btn--action { left: -2.6%; top: 15%; height: 4.5%; }
+.sos__btn--up { left: -2.6%; top: 23%; height: 8%; }
+.sos__btn--down { left: -2.6%; top: 33%; height: 8%; }
+.sos__btn--power { right: -2.6%; top: 26%; height: 12%; }
+@media (max-width: 640px) {
+  .sos__lid { border-radius: 9px 9px 3px 3px; }
+  .sos__cam { border-radius: 0 0 4px 4px; }
+}

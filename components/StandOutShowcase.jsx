@@ -60,16 +60,21 @@ export default function StandOutShowcase({ page = 'home' }) {
       <div className="sos__stage" ref={box}>
         <div className="sos__laptop">
           <div className="sos__lid">
+            <span className="sos__cam" aria-hidden="true" />
             <div className="sos__screen" style={{ aspectRatio: `${CLIPS.desk.w} / ${CLIPS.desk.h}` }}>
               <video ref={(v) => { vids.current[0] = v; }} src={CLIPS.desk.src} poster={CLIPS.desk.poster}
                 muted loop playsInline preload="none" width={CLIPS.desk.w} height={CLIPS.desk.h}
                 aria-label="Shopify lookbook on a laptop: the model in each look walks forward as the slides change" />
             </div>
           </div>
-          <div className="sos__base" />
+          <div className="sos__base"><span className="sos__lip" /></div>
         </div>
         <div className="sos__phone">
-          <div className="sos__notch" />
+          <span className="sos__btn sos__btn--action" aria-hidden="true" />
+          <span className="sos__btn sos__btn--up" aria-hidden="true" />
+          <span className="sos__btn sos__btn--down" aria-hidden="true" />
+          <span className="sos__btn sos__btn--power" aria-hidden="true" />
+          <div className="sos__island" aria-hidden="true" />
           <div className="sos__pscreen" style={{ aspectRatio: `${CLIPS.phone.w} / ${CLIPS.phone.h}` }}>
             <video ref={(v) => { vids.current[1] = v; }} src={CLIPS.phone.src} poster={CLIPS.phone.poster}
               muted loop playsInline preload="none" width={CLIPS.phone.w} height={CLIPS.phone.h}
