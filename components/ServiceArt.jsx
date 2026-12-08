@@ -148,18 +148,44 @@ const ART = {
   ),
   'ai-automation': (
     <g>
-      <rect x="40" y="18" width="170" height="164" rx="16" fill={G.white} stroke={G.ink} strokeWidth="3" />
-      <rect x="40" y="18" width="170" height="34" rx="16" fill={G.ink} /><rect x="40" y="36" width="170" height="16" fill={G.ink} />
-      <circle cx="62" cy="35" r="10" fill={G.lime} /><circle cx="59" cy="34" r="2" fill={G.ink} /><circle cx="65" cy="34" r="2" fill={G.ink} />
-      <rect x="80" y="30" width="60" height="6" rx="3" fill="#5a5e66" />
-      <rect x="54" y="64" width="98" height="24" rx="12" fill={G.grey2} /><rect x="64" y="73" width="70" height="6" rx="3" fill={G.grey} />
-      <rect x="96" y="96" width="100" height="24" rx="12" fill={G.g1} /><rect x="106" y="105" width="72" height="6" rx="3" fill={G.white} />
-      <rect x="54" y="128" width="84" height="24" rx="12" fill={G.grey2} /><circle cx="70" cy="140" r="3" fill={G.ink} /><circle cx="80" cy="140" r="3" fill={G.ink} /><circle cx="90" cy="140" r="3" fill={G.ink} />
-      <g transform="translate(250 64)" fill={G.g2}>
-        <circle r="22" /><circle r="9" fill={G.white} />
-        {Array.from({ length: 8 }, (_, i) => <rect key={i} x="-5" y="-30" width="10" height="12" rx="2" transform={`rotate(${i * 45})`} />)}
+      {/* phone: a store page with the Zaha AI assistant open */}
+      <rect x="22" y="6" width="104" height="188" rx="14" fill={G.ink} />
+      <clipPath id="sa-zaha"><rect x="26" y="10" width="96" height="180" rx="11" /></clipPath>
+      <g clipPath="url(#sa-zaha)">
+        <rect x="26" y="10" width="96" height="180" fill="#f3f1ec" />
+        <image href="/brands/zaha/look.webp" x="26" y="10" width="96" height="114" preserveAspectRatio="xMidYMin slice" />
+        <rect x="26" y="96" width="96" height="94" rx="10" fill={G.white} />
+        <rect x="26" y="96" width="96" height="20" rx="10" fill="#0f1220" />
+        <path d="M37 101 l4 5 l-4 5 l-4 -5 z" fill="#3b82f6" />
+        <text x="46" y="110" fontSize="8" fontWeight="700" fill={G.white} fontFamily="Arial, sans-serif">Zaha AI</text>
+        <rect x="32" y="121" width="70" height="13" rx="6.5" fill={G.grey2} /><rect x="37" y="125.5" width="54" height="4" rx="2" fill={G.grey} />
+        <rect x="32" y="139" width="84" height="34" rx="7" fill={G.white} stroke={G.grey} strokeWidth="1.2" />
+        <image href="/brands/zaha/kurta.webp" x="35" y="142" width="16" height="28" preserveAspectRatio="xMidYMid slice" />
+        <rect x="55" y="145" width="40" height="4" rx="2" fill={G.ink} /><rect x="55" y="152" width="26" height="3.5" rx="1.75" fill={G.grey} />
+        <rect x="55" y="159" width="34" height="10" rx="5" fill={G.lime} stroke={G.ink} strokeWidth="1" />
+        <text x="72" y="166.5" textAnchor="middle" fontSize="6" fontWeight="800" fill={G.ink} fontFamily="Arial, sans-serif">TRY ON</text>
+        <rect x="32" y="177" width="84" height="9" rx="4.5" fill={G.grey2} />
       </g>
-      <g transform="translate(262 140)" fill={G.lime} stroke={G.ink} strokeWidth="2.5" strokeLinejoin="round"><path d="M4 -24 l-16 26 h12 l-4 22 l18 -28 h-12 z" /></g>
+      <rect x="62" y="13" width="24" height="6" rx="3" fill={G.ink} />
+      {/* virtual try-on: the product, then the shopper wearing it */}
+      <g transform="translate(140 26)">
+        <rect width="164" height="128" rx="14" fill={G.white} stroke={G.ink} strokeWidth="2.5" />
+        <text x="12" y="20" fontSize="9" fontWeight="800" fill={G.ink} fontFamily="Arial, sans-serif">VIRTUAL TRY-ON</text>
+        <clipPath id="sa-try1"><rect x="12" y="30" width="54" height="86" rx="8" /></clipPath>
+        <rect x="12" y="30" width="54" height="86" rx="8" fill="#efece6" />
+        <image href="/brands/zaha/kurta.webp" x="12" y="30" width="54" height="86" preserveAspectRatio="xMidYMid slice" clipPath="url(#sa-try1)" />
+        <path d="M72 73 h14 m-5 -5 l5 5 l-5 5" stroke={G.g2} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <clipPath id="sa-try2"><rect x="92" y="30" width="60" height="86" rx="8" /></clipPath>
+        <rect x="92" y="30" width="60" height="86" rx="8" fill="#efece6" />
+        <image href="/brands/zaha/look.webp" x="92" y="30" width="60" height="86" preserveAspectRatio="xMidYMin slice" clipPath="url(#sa-try2)" />
+        <path d="M146 28 l2.5 5.5 l5.5 2.5 l-5.5 2.5 l-2.5 5.5 l-2.5 -5.5 l-5.5 -2.5 l5.5 -2.5 z" fill={G.lime} stroke={G.ink} strokeWidth="1.2" />
+      </g>
+      {/* WhatsApp automation */}
+      <g transform="translate(276 170)">
+        <circle r="17" fill="#25d366" stroke={G.white} strokeWidth="3" />
+        <path d="M-6 0 l4 4 l8 -9" fill="none" stroke={G.white} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      <g transform="translate(150 176)" fill={G.lime} stroke={G.ink} strokeWidth="2" strokeLinejoin="round"><path d="M3 -16 l-11 18 h8 l-3 14 l12 -19 h-8 z" /></g>
     </g>
   ),
 };

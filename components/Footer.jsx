@@ -6,17 +6,11 @@ import FooterWordmark from './FooterWordmark';
 import { site } from '@/lib/site';
 import { servicePages, serviceHref } from '@/lib/servicePages';
 import { founder } from '@/lib/founder';
-import Reveal from './Reveal';
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <div className="eyebrow">Let’s build something</div>
-        <Reveal as="h2" className="footer-cta" id="lets-build" delay={0.05}>
-          <Link href="/contact" data-cursor="Say hi">Book a{' '}<br />free call <span aria-hidden="true">↗</span></Link>
-        </Reveal>
-
         <div className="footer-grid">
           <div className="footer-col">
             <Link href="/" className="brand brand--footer" aria-label="BrandZaha home"><SiteLogo /></Link>
