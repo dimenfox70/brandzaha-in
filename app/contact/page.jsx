@@ -1,9 +1,6 @@
 import { site } from '@/lib/site';
-import Reveal from '@/components/Reveal';
-import SplitText from '@/components/SplitText';
 import ContactForm from '@/components/ContactForm';
 import Icon from '@/components/Icon';
-import Magnetic from '@/components/Magnetic';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata = {
@@ -12,33 +9,52 @@ export const metadata = {
   alternates: { canonical: '/contact' },
 };
 
+const STEPS = [
+  ['We reply within one business day', 'A real person reads every enquiry and writes back, usually the same day.'],
+  ['A free video call', 'We talk through your goals, timeline and budget, at a time that suits Dubai or US hours.'],
+  ['A written plan and quote', 'Nothing starts until you approve the plan and the price.'],
+];
+
 export default function ContactPage() {
+  const wa = `https://wa.me/${site.contact.phoneRaw}?text=${encodeURIComponent('Hi BrandZaha! I found you on brandzaha.in and I’d like a quote.')}`;
   return (
-    <main id="main">
+    <main id="main" className="ct">
       <Breadcrumbs visible={false} items={[{ name: 'Contact', path: '/contact' }]} />
-      <section className="page-head wrap">
-        <div className="glow hero__glow-a" aria-hidden="true" style={{ opacity: 0.16 }} />
-        <p className="eyebrow"><Reveal as="span">Contact</Reveal></p>
-        <h1 className="page-head__title"><SplitText hero text="Book a" />{' '}<br /><span className="text-accent"><SplitText hero text="free call." /></span></h1>
-        <Reveal as="p" className="page-head__lead lead" delay={0.15}>Tell us about your project and where you are. We reply within one business day with a time for a video call, or a plan and a quote if you already know what you need. Prefer to chat? WhatsApp us.</Reveal>
+
+      <section className="ct-hero" aria-labelledby="ct-title">
+        <div className="wrap ct-hero__grid">
+          <div className="ct-hero__text">
+            <p className="ct-eyebrow"><span className="ct-dot" aria-hidden="true" /> Free plan &amp; quote</p>
+            <h1 className="ct-title" id="ct-title">Tell us what you’re building.</h1>
+            <p className="ct-lead">Shopify stores, CRO websites, Meta ads, SEO, AI agents and chatbots for brands in the UAE, the US and worldwide. Send a few lines and we’ll come back with next steps.</p>
+          </div>
+
+          <div className="ct-hero__extra">
+            <ul className="ct-quick" aria-label="Other ways to reach us">
+              <li><a href={wa} target="_blank" rel="noopener noreferrer"><span className="ct-quick__icon ct-quick__icon--wa" aria-hidden="true"><Icon name="whatsapp" size={18} /></span><span><strong>WhatsApp</strong><em>Fastest reply</em></span></a></li>
+              <li><a href={`mailto:${site.contact.email}`}><span className="ct-quick__icon" aria-hidden="true"><Icon name="mail" size={18} /></span><span><strong>Email</strong><em>{site.contact.email}</em></span></a></li>
+              <li><a href={`tel:${site.contact.phone}`}><span className="ct-quick__icon" aria-hidden="true"><Icon name="phone" size={18} /></span><span><strong>Call</strong><em>{site.contact.phone}</em></span></a></li>
+            </ul>
+
+            <ol className="ct-steps" aria-label="What happens next">
+              {STEPS.map(([t, d], i) => (
+                <li key={t}><span className="ct-steps__n" aria-hidden="true">{i + 1}</span><span><strong>{t}</strong><em>{d}</em></span></li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="ct-card">
+            <h2 className="ct-card__title">Send an enquiry</h2>
+            <p className="ct-card__sub">Every enquiry goes straight to our team.</p>
+            <ContactForm variant="full" formName="Contact" pageUrl="/contact" />
+          </div>
+        </div>
       </section>
 
-      <section className="section wrap">
-        <div className="split" style={{ alignItems: 'start', gap: 'clamp(2rem,6vw,5rem)' }}>
-          <div><ContactForm variant="full" formName="Contact" pageUrl="/contact" /></div>
-          <aside className="stack">
-            <div className="info-list">
-              <div className="info-list__item"><span>Email</span><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></div>
-              <div className="info-list__item"><span>Phone / WhatsApp</span><a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a></div>
-              <div className="info-list__item"><span>Studio</span><strong style={{ fontSize: 'var(--step-0)', lineHeight: 1.5 }}>Jaipur, India · working with the UAE, US &amp; worldwide</strong></div>
-              <div className="info-list__item"><span>Hours</span><strong style={{ fontSize: 'var(--step-0)' }}>{site.contact.hours} India time<br />= 8:30 AM – 5:30 PM in Dubai</strong></div>
-            </div>
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-              <Magnetic><a href={`https://wa.me/${site.contact.phoneRaw}`} className="btn" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={20} /><span className="btn__label">WhatsApp</span></a></Magnetic>
-              <Magnetic><a href={`tel:${site.contact.phone}`} className="btn btn--ghost"><Icon name="phone" size={20} /><span className="btn__label">Call us</span></a></Magnetic>
-            </div>
-          </aside>
-        </div>
+      <section className="wrap ct-info" aria-label="Studio details">
+        <div className="ct-tile"><span className="ct-tile__icon" aria-hidden="true"><Icon name="pin" size={18} /></span><p className="ct-tile__k">Studio</p><p className="ct-tile__v">Jaipur, India · working with the UAE, the US and worldwide</p></div>
+        <div className="ct-tile"><span className="ct-tile__icon" aria-hidden="true"><Icon name="globe" size={18} /></span><p className="ct-tile__k">Hours</p><p className="ct-tile__v">{site.contact.hours} India time · 8:30 AM – 5:30 PM in Dubai · US calls in your morning</p></div>
+        <div className="ct-tile"><span className="ct-tile__icon" aria-hidden="true"><Icon name="check" size={18} /></span><p className="ct-tile__k">Reply time</p><p className="ct-tile__v">Within one business day, with a plan or a time for a call</p></div>
       </section>
     </main>
   );

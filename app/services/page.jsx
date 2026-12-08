@@ -7,6 +7,7 @@ import Icon from '@/components/Icon';
 import BookCta from '@/components/global/BookCta';
 import StandOutShowcase from '@/components/StandOutShowcase';
 import ServiceNotes from '@/components/global/ServiceNotes';
+import EngagementModels from '@/components/global/EngagementModels';
 
 const TITLE = 'Services: Shopify, Websites, Branding, Ads, SEO & AI';
 const DESC = 'Multi-AI agent systems, CRO websites, Meta ads, SEO with AEO, GEO & SXO, Shopify development, social media, brand managers and AI chatbots for UAE and US brands.';
@@ -42,6 +43,8 @@ export default function Services() {
       <section className="section wrap" aria-label="All services">
         <ServiceNotes services={servicePages} />
       </section>
+
+      <EngagementModels />
 
       <StandOutShowcase page="services" />
 

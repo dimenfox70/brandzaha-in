@@ -59,33 +59,6 @@ export default async function Home() {
         <ServiceDeck services={servicePages.map((sp) => ({ slug: sp.slug, title: sp.title, card: sp.card, icon: sp.icon, href: serviceHref(sp.slug) }))} />
       </section>
 
-      {/* HOW WE WORK TOGETHER — engagement models */}
-      <section className="section wrap" aria-labelledby="ways-to-work">
-        <div className="sec-head">
-          <div>
-            <div className="eyebrow"><Reveal as="span">Ways to work with us</Reveal></div>
-            <h2 className="h2 sec-head__title" id="ways-to-work"><SplitText text="Pick the model that fits." /></h2>
-          </div>
-        </div>
-        <Reveal className="gl-table-wrap glass">
-          <table className="gl-table">
-            <caption className="sr-only">Ways to work with BrandZaha</caption>
-            <thead>
-              <tr><th scope="col">Model</th><th scope="col">Best for</th><th scope="col">How it works</th></tr>
-            </thead>
-            <tbody>
-              {engagementModels.map((m) => (
-                <tr key={m.title}>
-                  <th scope="row"><span className="gl-table__icon" aria-hidden="true"><Icon name={m.icon} size={18} /></span>{m.title}</th>
-                  <td>{m.best}</td>
-                  <td>{m.how}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Reveal>
-      </section>
-
       {/* HOW IT WORKS — 4 steps on the scroll chain */}
       <section className="section wrap steps-sec" aria-labelledby="how-to-start">
         <div className="sec-head">
