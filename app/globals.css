@@ -3432,3 +3432,105 @@ html[data-theme="dark"] .snote__drop { filter: drop-shadow(0 20px 14px rgba(0, 0
 .sos__phone { padding: 0; background: transparent; border-radius: 17% / 8%; }
 .sos__pscreen { border-radius: 17% / 8%; }
 .sos__island { top: 1.8%; width: 30%; }
+
+/* =============================================================
+   SCREEN WALL HERO (brandzaha.in home, components/hero/ScreenWall)
+   A curved wall of client websites, a person on a lit floor, one project glowing in front.
+   ============================================================= */
+.sw { padding-top: var(--header-h); }
+.sw__stage {
+  --tw: clamp(92px, 8.4vw, 150px);              /* screen width */
+  --R: calc(var(--tw) * 3.4);                    /* wall radius */
+  position: relative; overflow: hidden; isolation: isolate;
+  height: max(600px, calc(100svh - var(--header-h) - .75rem)); margin-inline: clamp(.5rem, 1.4vw, 1.25rem);
+  border-radius: clamp(18px, 2.4vw, 32px); background: #060608; color: #f4f2ee;
+}
+.sw__room { position: absolute; inset: 0; z-index: 0; perspective: calc(var(--R) * 1.12); perspective-origin: 50% 44%; }
+.sw__cyl {
+  position: absolute; left: 50%; top: 42%; width: 0; height: 0; transform-style: preserve-3d;
+  transform: translateZ(var(--R)) rotateX(3deg) rotateY(var(--look, 0deg));
+}
+.sw__col {
+  position: absolute; left: calc(var(--tw) / -2); top: 0; width: var(--tw);
+  display: grid; gap: calc(var(--tw) * .06); transform: translateY(-50%) rotateY(calc(var(--c) * 17.6deg)) translateZ(calc(var(--R) * -1));
+  backface-visibility: hidden;
+}
+.sw__tile {
+  display: block; width: var(--tw); aspect-ratio: 16 / 10; padding: 0; border: 0; cursor: pointer; overflow: hidden;
+  border-radius: calc(var(--tw) * .04); background: #15151a; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06);
+  filter: brightness(.5) saturate(.85); transition: filter .5s ease, box-shadow .5s ease, transform .4s ease;
+}
+.sw__tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.sw__tile:hover, .sw__tile:focus-visible { filter: brightness(.95); transform: scale(1.04); outline: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, .7); }
+.sw__tile.is-on { filter: brightness(1.05); box-shadow: 0 0 0 2px var(--glow), 0 0 26px color-mix(in srgb, var(--glow) 55%, transparent); }
+/* darkness above and around, a warm lit floor below */
+.sw__shade {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(6, 6, 8, .85) 0%, rgba(6, 6, 8, 0) 18%, rgba(6, 6, 8, 0) 58%, rgba(6, 6, 8, .55) 74%),
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(6, 6, 8, .75) 100%);
+}
+.sw__floor {
+  position: absolute; z-index: 1; left: -10%; right: -10%; bottom: -34%; height: 62%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #d9c08c 0%, #b08c55 30%, #5a4527 62%, rgba(20, 16, 10, 0) 100%);
+  box-shadow: 0 -30px 80px -40px rgba(217, 192, 140, .5);
+}
+.sw__feature {
+  position: absolute; z-index: 2; left: 50%; top: 40%; width: clamp(260px, 36vw, 600px); aspect-ratio: 16 / 10;
+  transform: translate(-50%, -50%); border-radius: 12px; overflow: hidden; display: block;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 0 60px 6px color-mix(in srgb, var(--glow) 60%, transparent), 0 40px 80px -30px rgba(0, 0, 0, .8);
+  animation: sw-pop .7s cubic-bezier(.16, 1, .3, 1) both;
+}
+.sw__feature img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.sw__step {
+  position: absolute; right: .8rem; bottom: .8rem; padding: .4rem .75rem; border-radius: 100px; font-size: .78rem; font-weight: 700;
+  color: #fff; background: rgba(10, 10, 14, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.sw__feature:hover .sw__step, .sw__feature:focus-visible .sw__step { background: var(--accent); color: var(--accent-ink); }
+.sw__feature:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@keyframes sw-pop { from { opacity: 0; transform: translate(-50%, -44%) scale(.86); filter: blur(6px); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: none; } }
+.sw__person { position: absolute; z-index: 3; left: 50%; bottom: 6%; width: clamp(54px, 5.6vw, 92px); transform: translateX(-50%); pointer-events: none; }
+.sw__top { position: absolute; z-index: 4; left: clamp(1rem, 3vw, 2.4rem); top: clamp(1rem, 3vw, 2rem); max-width: min(34rem, 60%); }
+.sw__eyebrow { display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 .8rem; padding: .4rem .8rem; border-radius: 100px; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.sw__dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.sw__title { margin: 0; font-family: var(--font-body); font-weight: 600; letter-spacing: -.025em; line-height: 1.06; font-size: clamp(1.6rem, 2.9vw, 2.7rem); color: #fff; text-shadow: 0 2px 24px rgba(0, 0, 0, .6); }
+.sw__proof { display: inline-block; margin-top: .9rem; font-size: .85rem; color: rgba(255, 255, 255, .8); }
+.sw__proof span:first-child { color: #f5b400; letter-spacing: .08em; }
+.sw__proof strong { color: #fff; }
+.sw__cap { position: absolute; z-index: 4; left: clamp(1rem, 3vw, 2.4rem); bottom: clamp(1rem, 3vw, 2rem); max-width: min(30rem, 42%); }
+.sw__count { margin: 0 0 .3rem; font-size: .78rem; letter-spacing: .2em; color: rgba(255, 255, 255, .85); }
+.sw__count span { color: rgba(255, 255, 255, .45); }
+.sw__name {
+  margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; font-weight: 400;
+  font-size: clamp(2.2rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -.02em; color: #fff; text-shadow: 0 4px 30px rgba(0, 0, 0, .6);
+  animation: sw-name .6s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes sw-name { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.sw__desc { margin: .6rem 0 0; font-size: .9rem; line-height: 1.5; color: rgba(255, 255, 255, .78); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sw__links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: .8rem 0 0; font-size: .85rem; font-weight: 600; }
+.sw__links a { color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .35); }
+.sw__links a:hover { color: var(--accent); border-color: var(--accent); }
+.sw__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.1rem; }
+.sw__ghost { color: #fff; border-color: rgba(255, 255, 255, .38); }
+.sw__ghost:hover { color: #111; }
+.sw__pause { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .06); color: #fff; font-size: .72rem; cursor: pointer; }
+.sw__pause:focus-visible, .sw__links a:focus-visible, .sw__proof:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .sw__stage { --tw: clamp(74px, 20vw, 120px); height: max(640px, calc(100svh - var(--header-h) - .5rem)); }
+  .sw__shade { background: linear-gradient(180deg, rgba(6, 6, 8, .94) 0%, rgba(6, 6, 8, .72) 40%, rgba(6, 6, 8, 0) 54%, rgba(6, 6, 8, 0) 66%, rgba(6, 6, 8, .78) 84%); }
+  .sw__eyebrow { font-size: .6rem; letter-spacing: .16em; padding: .35rem .7rem; }
+  .sw__title { font-size: clamp(1.45rem, 6.4vw, 1.9rem); }
+  .sw__proof { margin-top: .6rem; font-size: .8rem; }
+  .sw__ctas { margin-top: .8rem; gap: .5rem; }
+  .sw__pause { width: 2.3rem; height: 2.3rem; }
+  .sw__desc { -webkit-line-clamp: 1; font-size: .85rem; }
+  .sw__top { max-width: none; right: 1rem; }
+  .sw__feature { width: 74%; }
+  .sw__floor { bottom: -8%; height: 52%; }
+  .sw__cap { max-width: none; right: 1rem; bottom: 1.2rem; }
+  .sw__name { font-size: clamp(1.9rem, 8.5vw, 2.4rem); }
+  .sw__ctas .btn { padding: .65em 1.05em; font-size: .9rem; }
+  .sw__feature { top: 58%; }
+  .sw__person { bottom: 22%; width: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .sw__feature, .sw__name { animation: none; } .sw__tile { transition: none; } }

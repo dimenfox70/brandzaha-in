@@ -13,7 +13,7 @@ import ChatWall from '@/components/ChatWall';
 import StepsChain from '@/components/StepsChain';
 import { getGoogleReviews } from '@/lib/googleReviews';
 import FaqNotes from '@/components/FaqNotes';
-import OrbitHero from '@/components/hero/OrbitHero';
+import ScreenWallHero from '@/components/hero/ScreenWallHero';
 import BrandGlobe from '@/components/globe/BrandGlobe';
 import MarketCards from '@/components/global/MarketCards';
 import BookCta from '@/components/global/BookCta';
@@ -33,8 +33,8 @@ export default async function Home() {
     <main id="main" data-snap-page>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema({ title: HOME_TITLE, description: HOME_DESC, faq: homeFaq })) }} />
 
-      {/* HERO — the same ring of client websites as brandzaha.com, with global copy */}
-      <OrbitHero projects={projects} reviews={reviews} proofHref="#client-words" titleId="brandzaha-global" />
+      {/* HERO — a curved wall of websites we designed; click any screen to bring it forward */}
+      <ScreenWallHero projects={projects} reviews={reviews} proofHref="#client-words" titleId="brandzaha-global" />
 
       {/* PROOF — clients on the globe (India, Dubai, Spain) */}
       <BrandGlobe projects={projects} />
