@@ -3706,3 +3706,16 @@ body:not(.nav-open):has(.sw) .site-header:not(.is-scrolled) .menu-toggle__bars s
   .hs__hand--l { left: -26vw; }
   .hs__hand--r { right: -26vw; }
 }
+
+/* service deck cards with an illustration on top */
+.sdeck { --cw: clamp(260px, 26vw, 340px); }
+.sdeck__stage { height: calc(var(--cw) * 1.38); }
+.sdeck__card { height: calc(var(--cw) * 1.3); padding: 0 0 1.2rem; overflow: hidden; gap: .55rem; }
+.sdeck__card > :not(.sdeck__art):not(.sdeck__no) { margin-inline: 1.3rem; }
+.sdeck__art { display: block; height: 52%; padding: .7rem .8rem .3rem; background: linear-gradient(160deg, #f3fbe0, #dff2b4); border-bottom: 1px solid var(--line); }
+[data-theme="dark"] .sdeck__art { background: linear-gradient(160deg, #23281a, #1a1f12); }
+.sdeck__no { z-index: 1; padding: .15rem .45rem; border-radius: 6px; background: rgba(255, 255, 255, .75); color: #333; }
+.sdeck__title { margin-top: .5rem; font-size: 1.12rem; }
+.sdeck__text { font-size: .86rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.sdeck__go { margin-top: auto; }
+@media (max-width: 640px) { .sdeck { --cw: 74vw; } }

@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Icon from './Icon';
+import ServiceArt from './ServiceArt';
 
 // Services as a fanned deck of cards: the chosen service sits in front, its neighbours fan out
 // behind it like a hand of cards. Arrows, swipe, the keyboard or a click on a side card move the
@@ -56,7 +56,7 @@ export default function ServiceDeck({ services = [] }) {
                 tabIndex={off === 0 ? 0 : -1} aria-hidden={off === 0 ? undefined : true}
                 onClick={(e) => { if (off !== 0) { e.preventDefault(); go(i); } }} draggable={false}>
                 <span className="sdeck__no">no. {String(i + 1).padStart(2, '0')}</span>
-                <span className="sdeck__icon" aria-hidden="true"><Icon name={sp.icon || 'spark'} size={26} /></span>
+                <span className="sdeck__art" aria-hidden="true"><ServiceArt slug={sp.slug} /></span>
                 <strong className="sdeck__title">{sp.title}</strong>
                 <span className="sdeck__text">{sp.card}</span>
                 <span className="sdeck__go">Explore <span aria-hidden="true">→</span></span>

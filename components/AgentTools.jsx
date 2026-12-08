@@ -13,7 +13,7 @@ const FAQ = [[about.q, about.a], ...homeFaq, ...Object.values(markets).flatMap((
 const TOOLS = [
   {
     name: 'list_services',
-    description: 'List BrandZaha services (Shopify, websites, branding, ads, social media, SEO, AI, apps, white-label, dedicated developers) with what each includes.',
+    description: 'List BrandZaha services (multi-AI agent systems, CRO websites, Meta ads, SEO/AEO/GEO/SXO, Shopify, social media, brand managers, AI chatbots) with what each includes.',
     inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Optional words to match, e.g. "shopify"' } } },
     annotations: { readOnlyHint: true },
     execute: ({ query = '' } = {}) => {

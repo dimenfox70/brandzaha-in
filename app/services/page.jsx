@@ -9,7 +9,7 @@ import StandOutShowcase from '@/components/StandOutShowcase';
 import ServiceNotes from '@/components/global/ServiceNotes';
 
 const TITLE = 'Services: Shopify, Websites, Branding, Ads, SEO & AI';
-const DESC = 'Shopify development, websites and web apps, branding, Google & Meta ads, social media, SEO, AI chatbots, mobile apps, white-label development and dedicated developers for UAE and US brands.';
+const DESC = 'Multi-AI agent systems, CRO websites, Meta ads, SEO with AEO, GEO & SXO, Shopify development, social media, brand managers and AI chatbots for UAE and US brands.';
 
 export const metadata = { title: TITLE, description: DESC, alternates: { canonical: '/services' }, openGraph: { title: TITLE, description: DESC, url: '/services' } };
 
