@@ -9,7 +9,7 @@ const nextConfig = {
   },
   async redirects() {
     // Pages that live only on brandzaha.com.
-    return ['work', 'shop', 'blog', 'news', 'ecommerce', 'grow', 'ai-shopping-assistant', 'zaha-for-shopify', 'founder-himanshi-shrivastav']
+    return ['work', 'shop', 'blog', 'news', 'grow', 'ai-shopping-assistant', 'zaha-for-shopify', 'founder-himanshi-shrivastav']
       .flatMap((p) => [
         { source: `/${p}`, destination: `https://brandzaha.com/${p}`, permanent: true },
         { source: `/${p}/:rest*`, destination: `https://brandzaha.com/${p}/:rest*`, permanent: true },

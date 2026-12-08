@@ -8,6 +8,7 @@ export default function sitemap() {
     ['/uae', 0.9],
     ['/usa', 0.9],
     ['/services', 0.9],
+    ['/ecommerce', 0.9],
     ['/contact', 0.7],
   ].map(([p, priority]) => ({ url: `${site.domain}${p}`, lastModified: now, changeFrequency: 'weekly', priority }));
 }
