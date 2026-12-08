@@ -22,7 +22,7 @@ export default function Footer() {
           </nav>
           <div className="footer-col">
             <h3 id="footer-services">Services</h3>
-            <ul className="footer-chips">{servicePages.map((s) => <li key={s.slug}><Link href={serviceHref(s.slug)} className="footer-chip">{s.h1}</Link></li>)}</ul>
+            <ul className="footer-svc">{servicePages.map((s) => <li key={s.slug}><Link href={serviceHref(s.slug)} className="tlink" title={s.h1}>{s.short || s.title}</Link></li>)}</ul>
           </div>
           <div className="footer-col">
             <h3 id="footer-contact">Contact</h3>
