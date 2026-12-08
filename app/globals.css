@@ -3350,3 +3350,36 @@ html[data-theme="dark"] .snote__drop { filter: drop-shadow(0 20px 14px rgba(0, 0
   .sos__lid { border-radius: 9px 9px 3px 3px; }
   .sos__cam { border-radius: 0 0 4px 4px; }
 }
+
+/* stand-out showcase: the device sets sit side by side in a queue you swipe through */
+.sos { overflow: hidden; }
+.sos__screen { aspect-ratio: 1440 / 790; }
+.sos__pscreen { aspect-ratio: 414 / 889; }
+.sos__queue {
+  --sos-w: min(78vw, 960px);
+  display: flex; gap: clamp(1.5rem, 5vw, 4.5rem); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1rem calc((100% - var(--sos-w)) / 2) 1.5rem;
+}
+.sos__queue::-webkit-scrollbar { display: none; }
+.sos__item {
+  flex: 0 0 var(--sos-w); margin: 0; scroll-snap-align: center;
+  opacity: .4; transform: scale(.9); transition: opacity .6s ease, transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+.sos__item.is-active { opacity: 1; transform: none; }
+.sos__item .sos__stage { max-width: none; }
+.sos__cap { margin-top: 1.3rem; display: grid; gap: .3rem; justify-items: center; text-align: center; }
+.sos__cap strong { font-weight: 600; font-size: var(--step-1, 1.15rem); color: var(--ink); }
+.sos__cap span { font-size: .92rem; color: var(--ink-dim, var(--ink)); max-width: 48ch; }
+.sos__nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .4rem; }
+.sos__arrow {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; cursor: pointer;
+  font: inherit; font-size: 1.1rem; color: var(--ink); background: var(--bg-3, transparent); border: 1px solid var(--line);
+  transition: background .25s, transform .25s;
+}
+.sos__arrow:hover { background: var(--accent); color: var(--accent-ink); transform: scale(1.06); }
+.sos__dots { display: flex; gap: .5rem; }
+.sos__dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 100px; cursor: pointer; background: color-mix(in srgb, var(--ink) 22%, transparent); transition: width .35s, background .35s; }
+.sos__dot.is-on { width: 28px; background: var(--accent-text, var(--accent)); }
+.sos__arrow:focus-visible, .sos__dot:focus-visible { outline: 3px solid var(--accent-text, var(--accent)); outline-offset: 3px; }
+@media (max-width: 640px) { .sos__queue { --sos-w: 88vw; gap: 1rem; } .sos__item { transform: scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .sos__item { transition: none; } }
