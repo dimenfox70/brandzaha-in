@@ -17,6 +17,7 @@ import OrbitHero from '@/components/hero/OrbitHero';
 import BrandGlobe from '@/components/globe/BrandGlobe';
 import MarketCards from '@/components/global/MarketCards';
 import BookCta from '@/components/global/BookCta';
+import StandOutShowcase from '@/components/StandOutShowcase';
 
 const HOME_TITLE = `${site.name} — ${site.tagline}`;
 const HOME_DESC = 'BrandZaha builds Shopify stores, websites, brands, Google & Meta ads and AI automation for businesses in the UAE, the US and worldwide. Free plan & quote.';
@@ -147,6 +148,9 @@ export default async function Home() {
         </div>
         <LaptopQueue projects={projects} />
       </section>
+
+      {/* SHOPIFY LOOKBOOK — our build playing in a laptop + phone, with a call to action */}
+      <StandOutShowcase page="home" />
 
       {/* WHAT CLIENTS SAY — real Google reviews */}
       <ChatWall />

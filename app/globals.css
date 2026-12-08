@@ -3261,3 +3261,54 @@ html[data-theme="dark"] .snote__drop { filter: drop-shadow(0 20px 14px rgba(0, 0
 .gl-market:hover .gl-market__arrow { transform: rotate(45deg) scale(1.08); }
 .gl-market:hover .gl-market__code { transform: translateY(-8px) rotate(-3deg); -webkit-text-stroke-color: color-mix(in srgb, var(--accent-text) 30%, transparent); }
 @media (prefers-reduced-motion: reduce) { .gl-market__dot { animation: none; } }
+
+/* =============================================================
+   Stand-out showcase: a Shopify lookbook playing in a laptop + phone, with a call to action
+   ============================================================= */
+.sos { text-align: center; }
+.sos__head { max-width: 46rem; margin: 0 auto clamp(2rem, 4vw, 3rem); display: grid; gap: .8rem; justify-items: center; }
+.sos__lead { max-width: 58ch; }
+.sos .sos__title { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.05; max-width: 18ch; }
+.sos__stage { position: relative; max-width: 1000px; margin: 0 auto; padding: 0 12% 7% 0; isolation: isolate; }
+.sos__stage::before {
+  content: ""; position: absolute; z-index: -1; inset: 8% 6% 0 4%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 28%, transparent), transparent 75%); filter: blur(30px);
+}
+.sos__lid {
+  position: relative; padding: 2.2% 2.2% 2.8%; border-radius: 18px 18px 6px 6px;
+  background: linear-gradient(180deg, #2b2b31, #141418); box-shadow: 0 0 0 1px rgba(255, 255, 255, .06) inset, 0 30px 60px -30px rgba(20, 14, 40, .55);
+}
+.sos__lid::before { content: ""; position: absolute; top: .9%; left: 50%; width: 5px; height: 5px; border-radius: 50%; background: #3d4150; transform: translateX(-50%); }
+.sos__screen, .sos__pscreen { position: relative; overflow: hidden; background: #ebe9e4; }
+.sos__screen { border-radius: 4px; }
+.sos__screen video, .sos__pscreen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sos__base {
+  position: relative; height: clamp(10px, 1.4vw, 18px); margin: 0 -7%; border-radius: 0 0 22px 22px / 0 0 100% 100%;
+  background: linear-gradient(180deg, #e9e7ef, #c9c6d2 60%, #a29fae); box-shadow: 0 18px 30px -16px rgba(20, 14, 40, .5);
+}
+.sos__base::before { content: ""; position: absolute; top: 0; left: 50%; width: 16%; height: 45%; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: rgba(120, 116, 136, .45); }
+.sos__phone {
+  position: absolute; right: 0; bottom: 0; width: 24%; padding: 1.9%; border-radius: 28px;
+  background: linear-gradient(160deg, #2b2b31, #0f0f13); box-shadow: 0 0 0 1px rgba(255, 255, 255, .08) inset, 0 34px 50px -20px rgba(20, 14, 40, .65);
+  animation: sos-float 6s ease-in-out infinite;
+}
+.sos__notch { position: absolute; z-index: 2; top: 3.6%; left: 50%; width: 30%; height: 2.6%; border-radius: 20px; background: #0b0b0e; transform: translateX(-50%); }
+.sos__pscreen { border-radius: 20px; }
+@keyframes sos-float { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+.sos__toggle {
+  position: absolute; left: 3%; bottom: calc(7% + 1.4rem); z-index: 3; display: inline-flex; align-items: center; gap: .4rem;
+  padding: .4rem .75rem; border: 0; border-radius: 100px; font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer;
+  color: #fff; background: rgba(15, 12, 30, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.sos__toggle:focus-visible { outline: 3px solid var(--accent-text, var(--accent)); outline-offset: 3px; }
+.sos__cta { margin-top: clamp(2rem, 4vw, 3rem); display: grid; gap: 1.2rem; justify-items: center; }
+.sos__ask { margin: 0; max-width: 26ch; font-family: var(--font-body); font-weight: 600; letter-spacing: -.015em; line-height: 1.25; font-size: clamp(1.35rem, 2.6vw, 2rem); color: var(--ink); }
+.sos__pop { display: inline-block; padding: 0 .35em; border-radius: .3em; color: var(--accent-ink); background: var(--accent); transform: rotate(-2deg); }
+.sos__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+@media (max-width: 640px) {
+  .sos__stage { padding: 0 14% 10% 0; }
+  .sos__phone { width: 27%; padding: 2.4%; border-radius: 18px; }
+  .sos__pscreen { border-radius: 13px; }
+  .sos__toggle { left: 2%; bottom: calc(10% + .8rem); padding: .3rem .6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sos__phone { animation: none; } }

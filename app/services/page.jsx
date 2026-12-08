@@ -5,6 +5,7 @@ import Reveal from '@/components/Reveal';
 import SplitText from '@/components/SplitText';
 import Icon from '@/components/Icon';
 import BookCta from '@/components/global/BookCta';
+import StandOutShowcase from '@/components/StandOutShowcase';
 import ServiceNotes from '@/components/global/ServiceNotes';
 
 const TITLE = 'Services: Shopify, Websites, Branding, Ads, SEO & AI';
@@ -41,6 +42,8 @@ export default function Services() {
       <section className="section wrap" aria-label="All services">
         <ServiceNotes services={servicePages} />
       </section>
+
+      <StandOutShowcase page="services" />
 
       <BookCta />
     </main>
