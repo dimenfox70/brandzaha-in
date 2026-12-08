@@ -18,6 +18,7 @@ import BrandGlobe from '@/components/globe/BrandGlobe';
 import MarketCards from '@/components/global/MarketCards';
 import BookCta from '@/components/global/BookCta';
 import StandOutShowcase from '@/components/StandOutShowcase';
+import ServiceDeck from '@/components/ServiceDeck';
 
 const HOME_TITLE = `${site.name} — ${site.tagline}`;
 const HOME_DESC = 'BrandZaha builds Shopify stores, websites, brands, Google & Meta ads and AI automation for businesses in the UAE, the US and worldwide. Free plan & quote.';
@@ -68,18 +69,7 @@ export default async function Home() {
           </div>
           <Reveal delay={0.15}><Link href="/services" className="tlink" style={{ fontSize: 'var(--step-1)' }}>All services ↗</Link></Reveal>
         </div>
-        <ul className="svc-index__list">
-          {servicePages.map((sp, i) => (
-            <Reveal as="li" key={sp.slug} delay={(i % 2) * 0.05}>
-              <Link href={serviceHref(sp.slug)} className="svc-index__row">
-                <span className="svc-index__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <span className="svc-index__icon" aria-hidden="true"><Icon name={sp.icon || 'spark'} size={20} /></span>
-                <span className="svc-index__text"><strong>{sp.title}</strong><span>{sp.card}</span></span>
-                <span className="svc-index__go" aria-hidden="true">↗</span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
+        <ServiceDeck services={servicePages.map((sp) => ({ slug: sp.slug, title: sp.title, card: sp.card, icon: sp.icon, href: serviceHref(sp.slug) }))} />
       </section>
 
       {/* HOW WE WORK TOGETHER — engagement models */}
