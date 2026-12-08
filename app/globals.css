@@ -3804,3 +3804,47 @@ body:not(.nav-open):has(.sw) .site-header:not(.is-scrolled) .menu-toggle__bars s
 .gl-market__points { color: rgba(241, 245, 230, .85); }
 .gl-market__chips span { color: #f1f5e6; background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .12); }
 .gl-market__foot { border-top-color: rgba(255, 255, 255, .1); }
+
+/* =============================================================
+   DARK PRINTED GREEN FOOTER (+ the "What is BrandZaha?" strip attached on top of it)
+   ============================================================= */
+.site-footer, .gl-aboutbar {
+  --ink: #f1f5e6; --ink-soft: rgba(241, 245, 230, .82); --ink-dim: rgba(241, 245, 230, .62);
+  --line: rgba(255, 255, 255, .1); --line-2: rgba(255, 255, 255, .2); --accent-text: var(--accent);
+  color: var(--ink);
+  background:
+    radial-gradient(rgba(216, 255, 54, .08) 1px, transparent 1.3px) 0 0 / 7px 7px,
+    radial-gradient(rgba(255, 255, 255, .035) 1px, transparent 1.3px) 3.5px 3.5px / 7px 7px,
+    linear-gradient(180deg, #17301c, #11250f);
+}
+.site-footer { border-top: 0; }
+.site-footer .brand img, .site-footer .brand--footer img { filter: invert(1) hue-rotate(180deg) brightness(1.1); }
+.site-footer .fw__line--outline .fw__ch { -webkit-text-stroke-color: rgba(216, 255, 54, .28); }
+.site-footer a:hover { color: var(--accent); }
+.site-footer .muted, .site-footer .footer-bottom { color: var(--ink-dim); }
+
+.gl-aboutbar { margin-top: var(--sec-y, 5rem); padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.gl-aboutbar + * { margin-top: 0; }
+.gl-aboutbar__in { display: grid; gap: clamp(1.2rem, 3vw, 3rem); align-items: start; }
+@media (min-width: 960px) { .gl-aboutbar__in { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.gl-aboutbar__q { margin: 0 0 .6rem; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); font-weight: 600; letter-spacing: -.01em; color: #fff; }
+.gl-aboutbar__a { margin: 0; font-size: .95rem; line-height: 1.65; color: var(--ink-soft); max-width: 62ch; }
+.gl-aboutbar__more { margin-top: .7rem; font-size: .88rem; color: var(--ink-dim); }
+.gl-aboutbar__more summary { cursor: pointer; color: var(--accent); font-weight: 600; width: fit-content; }
+.gl-aboutbar__more p { margin: .6rem 0 0; line-height: 1.6; max-width: 62ch; }
+.gl-aboutbar__facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.gl-aboutbar__facts > div { padding: .7rem .85rem; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .07); }
+.gl-aboutbar__facts dt { font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+.gl-aboutbar__facts dd { margin: 0; font-size: .86rem; line-height: 1.4; color: #f1f5e6; }
+[data-snap-page] > .gl-aboutbar, .gl-aboutbar { min-height: 0 !important; scroll-snap-align: none; }
+.gl-aboutbar ~ * { margin: 0; }
+body:has(.gl-aboutbar) .site-footer { padding-top: clamp(2.5rem, 5vw, 4rem); }
+body:has(.gl-aboutbar) .site-footer .footer-grid { margin-top: 0; padding-top: 0; }
+@media (max-width: 640px) {
+  .gl-aboutbar { padding-block: 1.8rem; }
+  .gl-aboutbar__a { font-size: .88rem; line-height: 1.6; }
+  .gl-aboutbar__facts { gap: .4rem; }
+  .gl-aboutbar__facts > div { padding: .55rem .65rem; }
+  .gl-aboutbar__facts dt { font-size: .58rem; }
+  .gl-aboutbar__facts dd { font-size: .78rem; }
+}

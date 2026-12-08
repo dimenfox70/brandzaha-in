@@ -46,22 +46,6 @@ export default async function Home() {
       {/* MARKETS — UAE and USA */}
       <MarketCards markets={[markets.uae, markets.usa]} />
 
-      {/* WHAT IS BRANDZAHA — the plain answer, plus key facts */}
-      <section className="section wrap gl-about" aria-labelledby="what-is-brandzaha">
-        <div className="gl-about__grid">
-          <div>
-            <div className="eyebrow"><Reveal as="span">About us</Reveal></div>
-            <h2 className="h2" id="what-is-brandzaha"><SplitText text={about.q} /></h2>
-            <Reveal as="p" className="gl-about__lead">{about.a}</Reveal>
-            {about.more.map((t) => <Reveal as="p" key={t} className="gl-about__p">{t}</Reveal>)}
-          </div>
-          <Reveal as="dl" className="gl-facts glass" delay={0.1}>
-            {about.facts.map(([k, v]) => (
-              <div key={k} className="gl-facts__row"><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </Reveal>
-        </div>
-      </section>
 
       {/* SERVICES */}
       <section className="section wrap svc-index" aria-labelledby="our-services">
@@ -159,6 +143,25 @@ export default async function Home() {
       </section>
 
       <BookCta />
+
+      {/* WHAT IS BRANDZAHA — a short answer and key facts, attached to the footer */}
+      <section className="gl-aboutbar" aria-labelledby="what-is-brandzaha">
+        <div className="wrap gl-aboutbar__in">
+          <div className="gl-aboutbar__text">
+            <h2 className="gl-aboutbar__q" id="what-is-brandzaha">{about.q}</h2>
+            <p className="gl-aboutbar__a">{about.a}</p>
+            <details className="gl-aboutbar__more">
+              <summary>More about how we work</summary>
+              {about.more.map((t) => <p key={t}>{t}</p>)}
+            </details>
+          </div>
+          <dl className="gl-aboutbar__facts">
+            {about.facts.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </section>
     </main>
   );
 }
