@@ -3988,3 +3988,25 @@ html[data-theme="dark"] .aud__panel { --aud-bg: #0b1f11; border: 1px solid rgba(
 .aud__card:nth-child(even) .aud__pts li::before { background: #2b4023; opacity: 1; }
 .aud__card:nth-child(even) .aud__go { color: #f6f6f0; background: #06180c; border-color: #06180c; }
 .aud__card:nth-child(even) .aud__go:hover, .aud__card:nth-child(even) .aud__go:focus-visible { background: #ccfc0a; color: #06180c; border-color: #ccfc0a; }
+
+/* After the deal: the hands section steps aside and the form opens in its place */
+.hs--done:not(.hs--open) .hs__panel { grid-template-rows: 0fr; }
+.hs--done:not(.hs--open) .hs__panel-in { margin-top: 0; border: 0; box-shadow: none; }
+.hs--done .hs__intro { transition: opacity .35s ease, transform .35s ease; }
+.hs--open .hs__intro { display: none; }
+.hs--open .hs__panel { grid-template-rows: 1fr; }
+.hs--open .hs__panel-in { margin-top: 0; animation: hs-panel-in .6s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hs-panel-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+.hs__form-deal { display: inline-flex; margin: 0 0 .7rem; padding: .3rem .7rem; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .02em; background: #ccfc0a; color: #06180c; }
+@media (prefers-reduced-motion: reduce) { .hs--open .hs__panel-in { animation: none; } }
+
+/* "What is BrandZaha?" strip in Sage Mist (light), the footer below stays dark green */
+.gl-aboutbar {
+  --ink: #06180c; --ink-soft: #3c403a; --ink-dim: #6c7068; --line: rgba(6, 24, 12, .1); --line-2: rgba(6, 24, 12, .18); --accent-text: #3f5f0e;
+  background: #f0f6ea; color: var(--ink); border-bottom: 0;
+}
+.gl-aboutbar__q { color: #06180c; }
+.gl-aboutbar__more summary { color: #2b4023; }
+.gl-aboutbar__facts > div { background: #fcfce4; border: 1px solid rgba(6, 24, 12, .08); }
+.gl-aboutbar__facts dt { color: #2b4023; }
+.gl-aboutbar__facts dd { color: #06180c; }

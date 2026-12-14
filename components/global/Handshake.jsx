@@ -58,6 +58,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 export default function Handshake({ title, text, formName = 'Enquiry', pageUrl = '/', wa, email }) {
   const [phase, setPhase] = useState('idle'); // idle → pour → done
+  const [open, setOpen] = useState(false); // after the deal: the hands step aside and the form takes their place
   const intro = useRef(null);
   const canvas = useRef(null);
   const btn = useRef(null);
@@ -69,10 +70,10 @@ export default function Handshake({ title, text, formName = 'Enquiry', pageUrl =
 
   // links to #book-cta (e.g. from the e-commerce hero) open the form straight away
   useEffect(() => {
-    const open = () => { if (window.location.hash === '#book-cta') setPhase('done'); };
-    open();
-    window.addEventListener('hashchange', open);
-    return () => window.removeEventListener('hashchange', open);
+    const fromHash = () => { if (window.location.hash === '#book-cta') { setPhase('done'); setOpen(true); } };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
   }, []);
 
   useEffect(() => {
@@ -183,7 +184,7 @@ export default function Handshake({ title, text, formName = 'Enquiry', pageUrl =
 
   const start = () => {
     if (phase !== 'idle') return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setPhase('done'); return; }
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setPhase('done'); setOpen(true); return; }
     anim.current.start = performance.now();
     setPhase('pour');
     anim.current.kick?.();
@@ -193,16 +194,23 @@ export default function Handshake({ title, text, formName = 'Enquiry', pageUrl =
     if (phase !== 'done') return undefined;
     btn.current?.classList.add('is-settled');
     btn.current?.style.setProperty('--fill', '1');
-    const t = setTimeout(() => {
-      panel.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      panel.current?.querySelector('input:not([type=hidden]):not([tabindex="-1"]), textarea')?.focus({ preventScroll: true });
-    }, 700);
+    // let "✓ It's a deal" land for a moment, then swap the hands for the form
+    const t = setTimeout(() => setOpen(true), 1100);
     return () => clearTimeout(t);
   }, [phase]);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const t = setTimeout(() => {
+      panel.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      panel.current?.querySelector('input:not([type=hidden]):not([tabindex="-1"]), textarea')?.focus({ preventScroll: true });
+    }, 120);
+    return () => clearTimeout(t);
+  }, [open]);
+
   return (
-    <section className={`section hs hs--${phase}`} aria-labelledby="book-cta">
-      <div className="hs__intro" ref={intro}>
+    <section className={`section hs hs--${phase}${open ? ' hs--open' : ''}`} aria-labelledby="book-cta">
+      <div className="hs__intro" ref={intro} {...(open ? { inert: '' } : {})}>
         <canvas ref={canvas} className="hs__canvas" aria-hidden="true" />
         <p className="eyebrow">Free plan &amp; quote</p>
         <h2 className="hs__title" id="book-cta">{title}</h2>
@@ -216,13 +224,14 @@ export default function Handshake({ title, text, formName = 'Enquiry', pageUrl =
         <p className="hs__alt">or <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp us</a> · <a href={`mailto:${email}`}>{email}</a></p>
       </div>
 
-      <div className="hs__panel" id="hs-panel" ref={panel} {...(phase === 'done' ? {} : { inert: '' })}>
+      <div className="hs__panel" id="hs-panel" ref={panel} {...(open ? {} : { inert: '' })}>
         <div className="hs__panel-in">
           <div className="hs__visual">
             <PondCanvas />
             <p className="hs__visual-note">Take a breath. We’ll take it from here.</p>
           </div>
           <div className="hs__form">
+            <p className="hs__form-deal">✓ It’s a deal</p>
             <h3 className="hs__form-title">Tell us about your project</h3>
             <p className="hs__form-sub">Reply within one business day, with a plan and a quote.</p>
             <ContactForm variant="short" formName={formName} pageUrl={pageUrl} />

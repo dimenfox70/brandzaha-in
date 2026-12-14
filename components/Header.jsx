@@ -8,7 +8,6 @@ import { site } from '@/lib/site';
 import { servicePages, serviceHref } from '@/lib/servicePages';
 import Magnetic from './Magnetic';
 import Icon from './Icon';
-import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -37,7 +36,6 @@ export default function Header() {
             <SiteLogo priority />
           </Link>
           <div className="header-actions">
-            <ThemeToggle />
             <Magnetic className="header-cta-wrap">
               <Link href="/contact" className="btn header-cta"><span className="btn__label">Book a free call</span><span className="btn__arrow" aria-hidden="true">↗</span></Link>
             </Magnetic>

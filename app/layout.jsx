@@ -24,7 +24,8 @@ export const metadata = {
   publisher: site.orgName,
 };
 
-const THEME_SCRIPT = `try{var t=localStorage.getItem('bz-theme');if(t==='dark'){var d=document.documentElement;d.dataset.theme='dark';d.style.colorScheme='dark';}}catch(e){}`;
+// Light theme only: clear a dark choice saved before the theme switch was removed.
+const THEME_SCRIPT = `try{localStorage.removeItem('bz-theme')}catch(e){}`;
 
 export const viewport = { themeColor: '#f6f6f0', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
@@ -32,7 +33,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${anton.variable} ${epilogue.variable}`} suppressHydrationWarning>
       <head>
-        {/* Apply the visitor's saved light/dark choice before the first paint (components/ThemeToggle). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
