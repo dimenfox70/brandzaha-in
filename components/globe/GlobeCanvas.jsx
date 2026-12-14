@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 // Golden globe (three.js, loaded when the section is near the screen): dark ocean, embossed
 // gold land, India / UAE / Spain in bright gold. It follows the cursor a little, can be
 // dragged, and a click (or pinch / ctrl+wheel) zooms into India, where every client city
-// gets its own red pin with the brands' logos popping up. Click again to go back out.
+// gets its own gold pin with the brands' logos popping up. Click again to go back out.
 const VIEWS = {
   world: { lat: 27, lng: 38, dist: 4.35, follow: 0.32 },
   india: { lat: 21.5, lng: 78, dist: 2.05, follow: 0.06 },
@@ -83,10 +83,7 @@ function Pin({ pin, level, index, tick, refFn }) {
             <span className="gpin__city">{pin.name}{many ? <em> · {pin.brands.length} brands</em> : null}</span>
           </div>
           )}
-          <svg className="gpin__pin" viewBox="0 0 24 32" width="24" height="32" aria-hidden="true">
-            <path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0z" fill="#e5243b" />
-            <circle cx="12" cy="11.5" r="4.6" fill="#fff" />
-          </svg>
+          <img className="gpin__pin" src="/globe-pin.webp" alt="" width="26" height="38" decoding="async" draggable="false" />
         </div>
       </div>
       <span className="gpin__pulse" />
