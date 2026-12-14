@@ -48,7 +48,7 @@
   /* Space */
   --gap:   clamp(1rem, .8rem + 1vw, 1.6rem);
   --pad-x: clamp(1.15rem, .4rem + 3.2vw, 5rem);
-  --sec-y: clamp(4.5rem, 3rem + 7vw, 10rem);
+  --sec-y: clamp(3.2rem, 2.2rem + 4vw, 6.5rem);
   --maxw:  1440px;
 
   /* Motion */
@@ -4010,3 +4010,14 @@ html[data-theme="dark"] .aud__panel { --aud-bg: #0b1f11; border: 1px solid rgba(
 .gl-aboutbar__facts > div { background: #fcfce4; border: 1px solid rgba(6, 24, 12, .08); }
 .gl-aboutbar__facts dt { color: #2b4023; }
 .gl-aboutbar__facts dd { color: #06180c; }
+
+/* Calmer home rhythm: sections size to their content (only the hero stays full-screen) */
+@media (min-width: 1024px) and (pointer: fine) {
+  main[data-snap-page] > section:not(.hero):not(.ohero):not(.sw) { min-height: 0; }
+  main[data-snap-page] > .snap-page { min-height: 0; }
+}
+.aud { padding-block: clamp(2.2rem, 1.6rem + 2.5vw, 4.5rem); }
+.aud__panel { padding-block: clamp(1.8rem, 1.2rem + 2.2vw, 3.2rem); }
+.sec-head { margin-bottom: clamp(1.4rem, 2.6vw, 2.4rem); }
+.sos__head { margin-bottom: clamp(1.4rem, 2.6vw, 2.2rem); }
+@media (min-width: 1024px) { .sos__stage, .sos__track { max-height: none; } }

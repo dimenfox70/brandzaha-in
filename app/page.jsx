@@ -41,6 +41,20 @@ export default async function Home() {
       {/* SERVICES TICKER — sits right under the hero */}
       <Marquee items={['AI Agent Systems', 'AI Chatbots', 'Automation', 'CRO Websites', 'Meta Ads', 'SEO · AEO · GEO', 'Shopify', 'Social Media', 'Brand Managers', 'Virtual Try-On']} speed={40} />
 
+      {/* WORK — real client sites, case studies on brandzaha.com */}
+      <section className="section lq-sec" id="work" aria-labelledby="selected-work">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <div className="eyebrow"><Reveal as="span">Selected work</Reveal></div>
+              <h2 className="h2 sec-head__title" id="selected-work"><SplitText text="Work that speaks louder than decks." /></h2>
+            </div>
+            <Reveal delay={0.15}><a href="https://brandzaha.com/work" className="tlink" style={{ fontSize: 'var(--step-1)' }}>All projects ↗</a></Reveal>
+          </div>
+        </div>
+        <LaptopQueue projects={projects} />
+      </section>
+
       {/* PROOF — clients on the globe (India, Dubai, Spain) */}
       <BrandGlobe projects={projects} />
 
@@ -88,19 +102,6 @@ export default async function Home() {
       </section>
 
 
-      {/* WORK — real client sites, case studies on brandzaha.com */}
-      <section className="section lq-sec" id="work" aria-labelledby="selected-work">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <div className="eyebrow"><Reveal as="span">Selected work</Reveal></div>
-              <h2 className="h2 sec-head__title" id="selected-work"><SplitText text="Work that speaks louder than decks." /></h2>
-            </div>
-            <Reveal delay={0.15}><a href="https://brandzaha.com/work" className="tlink" style={{ fontSize: 'var(--step-1)' }}>All projects ↗</a></Reveal>
-          </div>
-        </div>
-        <LaptopQueue projects={projects} />
-      </section>
 
       {/* SHOPIFY LOOKBOOK — our build playing in a laptop + phone, with a call to action */}
       <StandOutShowcase page="home" />
