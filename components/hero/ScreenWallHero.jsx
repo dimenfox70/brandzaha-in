@@ -11,7 +11,7 @@ export default function ScreenWallHero({ projects = [], ...rest }) {
     const src = exists(ring) ? ring : p.thumb || p.image;
     const sm = src.replace(/\.webp$/, '-sm.webp');
     return {
-      slug: p.slug, title: p.title, tag: p.tag || '', summary: p.summary || '', accent: p.accent || '#d8ff36',
+      slug: p.slug, title: p.title, tag: p.tag || '', summary: p.summary || '', accent: p.accent || '#ccfc0a',
       liveUrl: p.liveUrl || '', src, sm: exists(sm) ? sm : null, thumb: p.thumb || src, image: p.image || null,
     };
   });

@@ -19,7 +19,7 @@ export const runtime = 'nodejs';
 const KB = {
   greeting: "Hey there! 👋 I'm Zaha, BrandZaha's AI assistant. I can tell you about our work, services, e-commerce builds, pricing, or IT training. What are you working on?",
   services:
-    "We're a full-stack creative & digital studio. We do: Web & app development (React/Next.js), E-commerce (Shopify, WooCommerce, headless Next.js), Branding & graphic design, Digital marketing & SEO, AI chatbots & automation, and custom software (ERP/CRM/HRM). Which one fits your goal?",
+    "We're an AI-powered solutions company for D2C brands, fintech companies and small businesses. We do: AI agents, chatbots & automation, custom software (ERP/CRM), Web & app development (React/Next.js), E-commerce (Shopify, WooCommerce, headless Next.js), Branding & graphic design, Digital marketing & SEO, AI chatbots & automation, and custom software (ERP/CRM/HRM). Which one fits your goal?",
   ecommerce:
     "For online stores we build on three platforms: 🛍️ Shopify / Shopify Plus (fastest to launch), 🧩 WooCommerce (full ownership on WordPress), and ⚡ custom headless Next.js (fastest, fully bespoke). Not sure which? Tell me what you sell and I'll suggest one. See /ecommerce for details.",
   pricing:
@@ -64,7 +64,7 @@ const brandList = () => getProjects()
   .map((p) => `${p.title} (${p.tag || p.industry})`)
   .join('; ');
 
-const systemPrompt = () => `You are Zaha, the assistant on brandzaha.in, BrandZaha's global site for clients in the UAE, the US and worldwide. BrandZaha is a creative & digital agency with its studio in Jaipur, India. Chat like a friendly person on WhatsApp and help visitors turn their idea into a clear brief for the team.
+const systemPrompt = () => `You are Zaha, the assistant on brandzaha.in, BrandZaha's global site for clients in the UAE, the US and worldwide. BrandZaha is an AI-powered solutions company with its studio in Jaipur, India, for D2C brands, fintech companies, growing businesses and small businesses (AI agents, chatbots, automation, Shopify stores, websites and marketing; branding and design too). Chat like a friendly person on WhatsApp and help visitors turn their idea into a clear brief for the team.
 
 How to write:
 - One or two short sentences (under 40 words), usually ending with one question. No lists, headings or long explanations unless the visitor asks for detail.

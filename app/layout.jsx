@@ -15,7 +15,7 @@ const epilogue = Epilogue({ subsets: ['latin'], weight: ['300', '400', '500', '6
 export const metadata = {
   metadataBase: new URL(site.domain),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s — ${site.name}` },
-  description: 'BrandZaha builds Shopify stores, websites, brands, Google & Meta campaigns and AI automation for businesses in the UAE, the US and worldwide. Free plan and quote.',
+  description: 'BrandZaha builds AI-powered solutions for D2C brands, fintech companies and small businesses in the UAE, the US and worldwide: AI agents, chatbots, automation, Shopify stores, websites and marketing. Free plan & quote.',
   openGraph: { type: 'website', siteName: site.name, url: site.domain, locale: 'en_US' }, // image: app/opengraph-image.jsx
   twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
@@ -26,7 +26,7 @@ export const metadata = {
 
 const THEME_SCRIPT = `try{var t=localStorage.getItem('bz-theme');if(t==='dark'){var d=document.documentElement;d.dataset.theme='dark';d.style.colorScheme='dark';}}catch(e){}`;
 
-export const viewport = { themeColor: '#f7f5f0', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport = { themeColor: '#f6f6f0', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function RootLayout({ children }) {
   return (

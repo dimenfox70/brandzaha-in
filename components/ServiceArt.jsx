@@ -1,6 +1,6 @@
 // Flat illustrations for each service card on the home page deck. Where it fits, the device in
 // the picture shows a real website we built (screenshots from /public/brands/ring).
-const G = { lime: '#d8ff36', g1: '#6aa82a', g2: '#3f7a12', ink: '#1d1f22', grey: '#c9ccd3', grey2: '#e6e8ec', white: '#ffffff' };
+const G = { lime: '#ccfc0a', g1: '#6aa82a', g2: '#3f7a12', ink: '#1d1f22', grey: '#c9ccd3', grey2: '#e6e8ec', white: '#ffffff' };
 const shot = (name) => `/brands/ring/${name}-sm.webp`;
 
 function Laptop({ x = 60, y = 30, w = 200, img, id }) {

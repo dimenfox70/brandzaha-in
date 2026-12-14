@@ -5,7 +5,7 @@ export default function SiteLogo({ className = '', priority = false }) {
   const common = { width: 517, height: 144, decoding: 'async', ...(priority ? { fetchPriority: 'high' } : { loading: 'lazy' }) };
   return (
     <span className={`site-logo ${className}`.trim()}>
-      <img className="site-logo__img site-logo__img--light" src="/logo-full.webp" alt="BrandZaha, Creative Agency" {...common} />
+      <img className="site-logo__img site-logo__img--light" src="/logo-full.webp" alt="BrandZaha, AI-Powered Solutions" {...common} />
       <img className="site-logo__img site-logo__img--dark" src="/logo-full-dark.webp" alt="" aria-hidden="true" {...common} />
     </span>
   );

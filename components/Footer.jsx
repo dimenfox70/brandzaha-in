@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-col">
             <Link href="/" className="brand brand--footer" aria-label="BrandZaha home"><SiteLogo /></Link>
-            <p className="muted mt-1" style={{ maxWidth: '34ch' }}>Websites, Shopify stores, brands and marketing for businesses in the UAE, the US and worldwide, since {site.founded}. India site: <a href={site.mainSite} className="tlink">brandzaha.com</a></p>
+            <p className="muted mt-1" style={{ maxWidth: '34ch' }}>AI-powered solutions, Shopify stores and websites for D2C, fintech and small businesses in the UAE, the US and worldwide, since {site.founded}. India site: <a href={site.mainSite} className="tlink">brandzaha.com</a></p>
           </div>
           <nav className="footer-col" aria-label="Footer">
             <h3 id="footer-sitemap">Sitemap</h3>

@@ -12,7 +12,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata = {
   title: 'About',
-  description: 'Meet BrandZaha — a Jaipur creative & digital studio pairing strategy, design and engineering to build brands that perform. Founded 2017.',
+  description: 'Meet BrandZaha: an AI-powered solutions company with its studio in Jaipur, building AI agents, automation, stores and websites for D2C, fintech and small businesses. Founded 2017.',
   alternates: { canonical: 'https://brandzaha.com/about' },
 };
 // Re-read Google reviews at least hourly.
@@ -33,20 +33,20 @@ export default function AboutPage() {
         <div className="glow hero__glow-b" aria-hidden="true" style={{ opacity: 0.2 }} />
         <p className="eyebrow"><Reveal as="span">Studio · Est. {site.founded}</Reveal></p>
         <h1 className="page-head__title"><SplitText hero text="We’re" />{' '}<br />Brand<span className="text-accent">Zaha.</span></h1>
-        <Reveal as="p" className="page-head__lead lead" delay={0.15}>A tight-knit team of strategists, designers and engineers in Jaipur who believe great work comes from caring about the details nobody else notices.</Reveal>
+        <Reveal as="p" className="page-head__lead lead" delay={0.15}>A tight-knit team of AI engineers, developers, designers and marketers in Jaipur, building AI-powered solutions that take manual work off your team.</Reveal>
       </section>
 
       <section className="section wrap">
         <div className="split">
           <div>
             <p className="eyebrow">Our story</p>
-            <h2 className="h2" style={{ marginTop: '.6rem' }}><SplitText text="From a small idea to a full-service studio." /></h2>
+            <h2 className="h2" style={{ marginTop: '.6rem' }}><SplitText text="From a design studio to an AI solutions company." /></h2>
             <Reveal className="prose" delay={0.08} style={{ marginTop: '1rem' }}>
               <p>BrandZaha started in {site.founded} with a simple conviction: most agency work looks the same because it’s made the same way. We wanted to build differently — strategy, design and engineering at one table, obsessed with craft and outcomes in equal measure.</p>
-              <p>Today we partner with founders, non-profits and growing companies to design brands, build fast Next.js websites and apps, ship e-commerce, and run marketing that moves numbers. No bloated retainers, no template thinking — just work we’re proud to sign.</p>
+              <p>Today we build AI-powered solutions for D2C brands, fintech companies and small businesses: AI agents, chatbots, virtual try-on and automation, plus the stores, websites and marketing around them. Branding and design are still part of the work. No bloated retainers, no template thinking — just work we’re proud to sign.</p>
             </Reveal>
           </div>
-          <div className="split__media"><TiltCard max={6} style={{ width: '100%', height: '100%' }}><Poster palette={['#131313', '#26301a', '#d8ff36']} seed="team" alt="The BrandZaha team" /></TiltCard></div>
+          <div className="split__media"><TiltCard max={6} style={{ width: '100%', height: '100%' }}><Poster palette={['#131313', '#26301a', '#ccfc0a']} seed="team" alt="The BrandZaha team" /></TiltCard></div>
         </div>
       </section>
 

@@ -132,7 +132,7 @@ export default function ScreenWall({ items = [], reviews = null, proofHref = '#c
 
   return (
     <section className="sw" aria-labelledby={titleId}>
-      <div className="sw__stage" ref={stage} style={{ '--glow': p.accent || '#d8ff36' }}>
+      <div className="sw__stage" ref={stage} style={{ '--glow': p.accent || '#ccfc0a' }}>
         <div className="sw__room">
           <div className="sw__cyl" ref={cyl}>
             {grid.map((col, c) => (
@@ -174,8 +174,8 @@ export default function ScreenWall({ items = [], reviews = null, proofHref = '#c
         </svg>
 
         <div className="sw__top">
-          <p className="sw__eyebrow"><span className="sw__dot" /> India → UAE · USA · Worldwide</p>
-          <h1 className="sw__title" id={titleId}>Shopify stores, websites and AI for UAE &amp; US brands.</h1>
+          <p className="sw__eyebrow"><span className="sw__dot" /> AI-Powered Solutions · UAE · USA · Worldwide</p>
+          <h1 className="sw__title" id={titleId}>AI-powered solutions for D2C, fintech and small businesses.</h1>
           {reviews?.rating ? (
             <a className="sw__proof" href={proofHref} aria-label={`Rated ${reviews.rating.toFixed(1)} out of 5 on Google${reviews.count ? ` from ${reviews.count} reviews` : ''}. Read the reviews.`}>
               <span aria-hidden="true">★★★★★</span> <strong>{reviews.rating.toFixed(1)}</strong>{reviews.count ? <span> · {reviews.count} Google reviews</span> : null}

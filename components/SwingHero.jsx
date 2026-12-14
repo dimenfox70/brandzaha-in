@@ -16,7 +16,7 @@ function Bag() {
       <path d="M38 52 V36 a22 22 0 0 1 44 0 V52" fill="none" stroke="#2a2a2e" strokeWidth="6" strokeLinecap="round" />
       <path d="M14 50 h92 a6 6 0 0 1 6 5.6 l6 82 a8 8 0 0 1 -8 8.4 H10 a8 8 0 0 1 -8 -8.4 l6 -82 A6 6 0 0 1 14 50 z" fill="#f4efe6" />
       <path d="M14 50 h92 a6 6 0 0 1 6 5.6 l.9 12.4 H7.1 l.9 -12.4 A6 6 0 0 1 14 50 z" fill="#e3dccf" />
-      <rect x="2.6" y="96" width="115" height="14" fill="#d8ff36" />
+      <rect x="2.6" y="96" width="115" height="14" fill="#ccfc0a" />
       <circle cx="38" cy="62" r="3.2" fill="#2a2a2e" /><circle cx="82" cy="62" r="3.2" fill="#2a2a2e" />
       <text x="60" y="134" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight="800" fontSize="20" fill="#0e0e11" letterSpacing="1">SHOP</text>
       <path d="M10 146 H110" stroke="#000" strokeOpacity=".08" strokeWidth="3" />

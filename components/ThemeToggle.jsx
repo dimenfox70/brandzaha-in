@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 // Light / dark switch. The choice is saved in the visitor's browser; light is the default.
 // The script in app/layout.jsx applies a saved choice before the page paints (no flash).
 export const THEME_KEY = 'bz-theme';
-const THEME_COLOR = { light: '#f5f3ee', dark: '#0a0a0a' };
+const THEME_COLOR = { light: '#f6f6f0', dark: '#06180c' };
 
 export function applyTheme(theme) {
   const root = document.documentElement;

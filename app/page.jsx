@@ -19,9 +19,10 @@ import MarketCards from '@/components/global/MarketCards';
 import BookCta from '@/components/global/BookCta';
 import StandOutShowcase from '@/components/StandOutShowcase';
 import ServiceDeck from '@/components/ServiceDeck';
+import AudienceGrid from '@/components/AudienceGrid';
 
 const HOME_TITLE = `${site.name} — ${site.tagline}`;
-const HOME_DESC = 'BrandZaha builds Shopify stores, websites, brands, Google & Meta ads and AI automation for businesses in the UAE, the US and worldwide. Free plan & quote.';
+const HOME_DESC = 'BrandZaha builds AI-powered solutions for D2C brands, fintech companies and small businesses in the UAE, the US and worldwide: AI agents, chatbots, automation, Shopify stores, websites and marketing. Free plan & quote.';
 
 export const metadata = { alternates: { canonical: '/' } };
 // Re-read Google reviews at least hourly.
@@ -38,10 +39,13 @@ export default async function Home() {
       <ScreenWallHero projects={projects} reviews={reviews} proofHref="#client-words" titleId="brandzaha-global" />
 
       {/* SERVICES TICKER — sits right under the hero */}
-      <Marquee items={['AI Agent Systems', 'CRO Websites', 'Meta Ads', 'SEO · AEO · GEO', 'Shopify', 'Social Media', 'Brand Managers', 'AI Chatbots', 'Virtual Try-On']} speed={40} />
+      <Marquee items={['AI Agent Systems', 'AI Chatbots', 'Automation', 'CRO Websites', 'Meta Ads', 'SEO · AEO · GEO', 'Shopify', 'Social Media', 'Brand Managers', 'Virtual Try-On']} speed={40} />
 
       {/* PROOF — clients on the globe (India, Dubai, Spain) */}
       <BrandGlobe projects={projects} />
+
+      {/* WHO WE BUILD FOR — AI-powered solutions for D2C, fintech, growing and small businesses */}
+      <AudienceGrid links={{ business: '/services#ai-agents', small: '/contact?subject=AI solutions for my small business', d2c: '/ecommerce' }} />
 
       {/* MARKETS — UAE and USA */}
       <MarketCards markets={[markets.uae, markets.usa]} />
@@ -52,7 +56,7 @@ export default async function Home() {
         <div className="sec-head">
           <div>
             <div className="eyebrow"><Reveal as="span">What we do</Reveal></div>
-            <h2 className="h2 sec-head__title" id="our-services"><SplitText text="Everything your brand needs online." /></h2>
+            <h2 className="h2 sec-head__title" id="our-services"><SplitText text="AI, stores and growth, in one team." /></h2>
           </div>
           <Reveal delay={0.15}><Link href="/services" className="tlink" style={{ fontSize: 'var(--step-1)' }}>All services ↗</Link></Reveal>
         </div>

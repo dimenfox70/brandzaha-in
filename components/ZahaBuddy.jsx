@@ -25,7 +25,7 @@ export default function ZahaBuddy({ className = '' }) {
         </linearGradient>
         <radialGradient id={id('l')} cx="35%" cy="30%" r="75%">
           <stop offset="0" stopColor="#f7ffc9" />
-          <stop offset=".5" stopColor="#d8ff36" />
+          <stop offset=".5" stopColor="#ccfc0a" />
           <stop offset="1" stopColor="#86a800" />
         </radialGradient>
         <radialGradient id={id('e')} cx="40%" cy="35%" r="70%">

@@ -6,12 +6,12 @@ import { site } from '@/lib/site';
 
 // Default share image (WhatsApp, LinkedIn, Facebook, X) for every page without its own:
 // the BrandZaha logo, the home headline and three client sites in glass laptop frames.
-export const alt = `${site.name}: Shopify stores, websites and AI for UAE & US brands`;
+export const alt = `${site.name}: AI-powered solutions for D2C, fintech and small businesses in the UAE & US`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 const file = (name, type) => `data:${type};base64,${fs.readFileSync(path.join(process.cwd(), 'public', 'og', name)).toString('base64')}`;
-const services = ['Websites', 'Online stores', 'Branding', 'Social media', 'Ads', 'AI'];
+const services = ['AI agents', 'Chatbots', 'Virtual try-on', 'Shopify', 'Websites', 'Ads'];
 
 export default function OpengraphImage() {
   const logo = file('logo-white.png', 'image/png');
@@ -22,10 +22,10 @@ export default function OpengraphImage() {
   ];
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: '#0b0a10', color: '#f5f3ee', fontFamily: 'sans-serif' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', background: '#0b0a10', color: '#f6f6f0', fontFamily: 'sans-serif' }}>
         {/* glows */}
         <div style={{ position: 'absolute', left: 520, top: -260, width: 900, height: 760, borderRadius: 900, background: 'radial-gradient(circle, rgba(155,90,255,.38), rgba(155,90,255,0) 62%)', display: 'flex' }} />
-        <div style={{ position: 'absolute', left: -200, bottom: -320, width: 700, height: 620, borderRadius: 700, background: 'radial-gradient(circle, rgba(216,255,54,.20), rgba(216,255,54,0) 62%)', display: 'flex' }} />
+        <div style={{ position: 'absolute', left: -200, bottom: -320, width: 700, height: 620, borderRadius: 700, background: 'radial-gradient(circle, rgba(204,252,10,.20), rgba(204,252,10,0) 62%)', display: 'flex' }} />
 
         {/* client sites in glass laptops */}
         {shots.map((s, i) => (
@@ -40,10 +40,10 @@ export default function OpengraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '54px 64px', width: '100%' }}>
           <img alt="BrandZaha" src={logo} width={304} height={84} />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ display: 'flex', fontSize: 19, letterSpacing: 5, textTransform: 'uppercase', color: '#d8ff36', fontWeight: 700 }}>UAE · USA · Worldwide</div>
-            <div style={{ display: 'flex', fontSize: 66, fontWeight: 800, lineHeight: 1, letterSpacing: -1, marginTop: 16, textTransform: 'uppercase' }}>Shopify stores,</div>
-            <div style={{ display: 'flex', fontSize: 66, fontWeight: 800, lineHeight: 1, letterSpacing: -1, textTransform: 'uppercase' }}>websites &amp; AI for</div>
-            <div style={{ display: 'flex', fontSize: 66, fontWeight: 800, lineHeight: 1, letterSpacing: -1, textTransform: 'uppercase', color: '#d8ff36' }}>UAE &amp; US brands.</div>
+            <div style={{ display: 'flex', fontSize: 19, letterSpacing: 5, textTransform: 'uppercase', color: '#ccfc0a', fontWeight: 700 }}>AI-Powered Solutions · UAE · USA</div>
+            <div style={{ display: 'flex', fontSize: 66, fontWeight: 800, lineHeight: 1, letterSpacing: -1, marginTop: 16, textTransform: 'uppercase' }}>AI-powered</div>
+            <div style={{ display: 'flex', fontSize: 66, fontWeight: 800, lineHeight: 1, letterSpacing: -1, textTransform: 'uppercase' }}>solutions for</div>
+            <div style={{ display: 'flex', fontSize: 66, fontWeight: 800, lineHeight: 1, letterSpacing: -1, textTransform: 'uppercase', color: '#ccfc0a' }}>growing brands.</div>
             <div style={{ display: 'flex', gap: 10, marginTop: 26 }}>
               {services.map((s) => (
                 <div key={s} style={{ display: 'flex', fontSize: 19, padding: '6px 14px', borderRadius: 40, border: '2px solid rgba(255,255,255,.2)', color: '#cfcdc6', background: 'rgba(255,255,255,.04)' }}>{s}</div>
