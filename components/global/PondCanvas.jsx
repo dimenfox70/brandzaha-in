@@ -123,7 +123,9 @@ export default function PondCanvas({ className = '' }) {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     let raf = 0; let visible = false; const t0 = performance.now();
     const size = () => {
-      const dpr = Math.min(1.25, window.devicePixelRatio || 1);
+      // keep the shader cheap on a full-width stage: about one million pixels at most
+      const area = Math.max(1, canvas.clientWidth * canvas.clientHeight);
+      const dpr = Math.min(1.25, window.devicePixelRatio || 1, Math.sqrt(1.0e6 / area));
       const w = Math.max(1, Math.round(canvas.clientWidth * dpr)); const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
     };

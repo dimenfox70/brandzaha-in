@@ -8,9 +8,8 @@ import Reveal from '@/components/Reveal';
 import SplitText from '@/components/SplitText';
 import Marquee from '@/components/Marquee';
 import LaptopQueue from '@/components/work/LaptopQueue';
-import Icon from '@/components/Icon';
 import ChatWall from '@/components/ChatWall';
-import StepsChain from '@/components/StepsChain';
+import StartSteps from '@/components/global/StartSteps';
 import { getGoogleReviews } from '@/lib/googleReviews';
 import FaqNotes from '@/components/FaqNotes';
 import ScreenWallHero from '@/components/hero/ScreenWallHero';
@@ -41,6 +40,9 @@ export default async function Home() {
       {/* SERVICES TICKER — sits right under the hero */}
       <Marquee items={['AI Agent Systems', 'AI Chatbots', 'Automation', 'CRO Websites', 'Meta Ads', 'SEO · AEO · GEO', 'Shopify', 'Social Media', 'Brand Managers', 'Virtual Try-On']} speed={40} />
 
+      {/* PROOF — clients on the globe (India, Dubai, Spain) */}
+      <BrandGlobe projects={projects} />
+
       {/* WORK — real client sites, case studies on brandzaha.com */}
       <section className="section lq-sec" id="work" aria-labelledby="selected-work">
         <div className="wrap">
@@ -55,15 +57,11 @@ export default async function Home() {
         <LaptopQueue projects={projects} />
       </section>
 
-      {/* PROOF — clients on the globe (India, Dubai, Spain) */}
-      <BrandGlobe projects={projects} />
-
       {/* WHO WE BUILD FOR — AI-powered solutions for D2C, fintech, growing and small businesses */}
       <AudienceGrid links={{ business: '/services#ai-agents', small: '/contact?subject=AI solutions for my small business', d2c: '/ecommerce' }} />
 
       {/* MARKETS — UAE and USA */}
       <MarketCards markets={[markets.uae, markets.usa]} />
-
 
       {/* SERVICES */}
       <section className="section wrap svc-index" aria-labelledby="our-services">
@@ -77,34 +75,11 @@ export default async function Home() {
         <ServiceDeck services={servicePages.map((sp) => ({ slug: sp.slug, title: sp.title, card: sp.card, icon: sp.icon, href: serviceHref(sp.slug) }))} />
       </section>
 
-      {/* HOW IT WORKS — 4 steps on the scroll chain */}
-      <section className="section wrap steps-sec" aria-labelledby="how-to-start">
-        <div className="sec-head">
-          <div>
-            <div className="eyebrow"><Reveal as="span">How it works</Reveal></div>
-            <h2 className="h2 sec-head__title" id="how-to-start"><SplitText text="How to start a project with BrandZaha." /></h2>
-          </div>
-        </div>
-        <StepsChain>
-          {globalSteps.map((s, i) => (
-            <li key={s.title} className="chain-step">
-              <span className="chain-step__node" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span className="chain-step__link" aria-hidden="true" />
-              <div className="chain-step__card glass">
-                <div className="chain-step__top"><span className="chain-step__icon" aria-hidden="true"><Icon name={s.icon} size={22} /></span><span className="chain-step__who">{s.who}</span></div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <ul className="chain-step__chips">{s.chips.map((c) => <li key={c}>{c}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </StepsChain>
-      </section>
-
-
-
       {/* SHOPIFY LOOKBOOK — our build playing in a laptop + phone, with a call to action */}
       <StandOutShowcase page="home" />
+
+      {/* HOW IT WORKS — 4 steps on one rail */}
+      <StartSteps steps={globalSteps} />
 
       {/* WHAT CLIENTS SAY — real Google reviews */}
       <ChatWall />
