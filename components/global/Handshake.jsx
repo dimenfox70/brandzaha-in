@@ -1,17 +1,18 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import ContactForm from '@/components/ContactForm';
-import PondCanvas from './PondCanvas';
 
-// Set to a file in /public (e.g. '/media/pond.mp4') to play a filmed pond instead of the live one.
-const POND_VIDEO = null;
-const POND_POSTER = null;
+// The filmed koi pond (seamless 7 s loop, no sound). Phones get a lighter portrait crop.
+const POND = {
+  wide: { src: '/media/pond-1600.mp4', poster: '/media/pond-poster.webp' },
+  tall: { src: '/media/pond-m.mp4', poster: '/media/pond-poster-m.webp' },
+};
 
 // The one closing call to action on brandzaha.in. Two halftone hands made of dots reach for a
 // "Shake on it" button. Press it and the hands dissolve fingertip-first and pour into the
 // button, which fills; then the section mists over and clears onto a full-width koi pond with the
 // enquiry form floating on frosted glass. The hands are drawn once (shaded) on a hidden canvas
-// and turned into dots. The pond starts drawing as soon as the shake begins, so it is already
+// and turned into dots. The pond video starts playing as soon as the shake begins, so it is already
 // moving when the mist lifts (no blank frame).
 const HAND = 'M-20 74 C40 66 100 60 150 57 C176 55 196 50 212 43 C224 35 238 20 250 12 C262 4 278 10 272 25 C266 39 255 52 247 62 C282 60 322 58 360 62 C377 64 381 77 366 79 C340 80 312 81 291 83 C320 85 350 87 370 91 C386 94 385 107 368 107 C341 107 313 107 292 107 C318 110 344 114 360 119 C373 122 371 134 356 133 C334 132 311 131 290 131 C311 136 330 140 341 145 C352 150 345 160 332 157 C310 154 281 152 255 151 C228 150 200 150 175 147 C130 146 70 148 -20 152 Z';
 const FINGERS = [[62, 83], [83, 107], [107, 131], [131, 157]];
@@ -65,7 +66,10 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 export default function Handshake({ title, text, formName = 'Enquiry', pageUrl = '/', wa, email }) {
   const [phase, setPhase] = useState('idle'); // idle → pour → done
   const [open, setOpen] = useState(false); // after the deal: the hands step aside and the form takes their place
-  const [pond, setPond] = useState(false); // mount the pond early so it is ready before it shows
+  const [pond, setPond] = useState(null); // which pond clip to load; set early so it is ready before it shows
+  const video = useRef(null);
+  const root = useRef(null);
+  const loadPond = () => setPond((p) => p || (window.matchMedia('(max-width: 899px)').matches ? POND.tall : POND.wide));
   const intro = useRef(null);
   const canvas = useRef(null);
   const btn = useRef(null);
@@ -77,7 +81,7 @@ export default function Handshake({ title, text, formName = 'Enquiry', pageUrl =
 
   // links to #book-cta (e.g. from the e-commerce hero) open the form straight away
   useEffect(() => {
-    const fromHash = () => { if (window.location.hash === '#book-cta') { setPond(true); setPhase('done'); setOpen(true); } };
+    const fromHash = () => { if (window.location.hash === '#book-cta') { loadPond(); setPhase('done'); setOpen(true); } };
     fromHash();
     window.addEventListener('hashchange', fromHash);
     return () => window.removeEventListener('hashchange', fromHash);
@@ -191,7 +195,7 @@ export default function Handshake({ title, text, formName = 'Enquiry', pageUrl =
 
   const start = () => {
     if (phase !== 'idle') return;
-    setPond(true);
+    loadPond();
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setPhase('done'); setOpen(true); return; }
     anim.current.start = performance.now();
     setPhase('pour');
@@ -207,6 +211,22 @@ export default function Handshake({ title, text, formName = 'Enquiry', pageUrl =
     return () => clearTimeout(t);
   }, [phase]);
 
+  // start downloading the pond while the visitor scrolls towards this section
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !('IntersectionObserver' in window)) { loadPond(); return undefined; }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { loadPond(); io.disconnect(); } }, { rootMargin: '900px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // the pond plays from the moment the hands start pouring, so it is already moving when the mist lifts
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    if (phase !== 'idle') v.play?.().catch(() => {});
+  }, [phase, pond]);
+
   useEffect(() => {
     if (!open) return undefined;
     const t = setTimeout(() => {
@@ -218,7 +238,7 @@ export default function Handshake({ title, text, formName = 'Enquiry', pageUrl =
   }, [open]);
 
   return (
-    <section className={`section hs hs--${phase}${open ? ' hs--open' : ''}`} aria-labelledby="book-cta">
+    <section ref={root} className={`section hs hs--${phase}${open ? ' hs--open' : ''}`} aria-labelledby="book-cta">
       <div className="hs__layers">
         <div className="hs__intro" ref={intro} {...(open ? { inert: '' } : {})}>
           <canvas ref={canvas} className="hs__canvas" aria-hidden="true" />
@@ -235,10 +255,10 @@ export default function Handshake({ title, text, formName = 'Enquiry', pageUrl =
         </div>
 
         <div className="hs__stage" id="hs-panel" ref={panel} {...(open ? {} : { inert: '', 'aria-hidden': 'true' })}>
-          <div className="hs__pond" aria-hidden="true">
-            {pond && (POND_VIDEO
-              ? <video className="hs__pond-media" src={POND_VIDEO} poster={POND_POSTER || undefined} autoPlay muted loop playsInline preload="auto" />
-              : <PondCanvas className="hs__pond-media" />)}
+          <div className={`hs__pond${pond ? ' is-ready' : ''}`} aria-hidden="true">
+            {pond && (
+              <video ref={video} className="hs__pond-media" src={pond.src} poster={pond.poster} muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} />
+            )}
           </div>
           <div className="hs__fog" aria-hidden="true" />
           <p className="hs__note">Take a breath.<br />We’ll take it from here.</p>
