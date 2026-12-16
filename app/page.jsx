@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
-import { homeFaq, globalSteps, engagementModels, markets, about } from '@/lib/global';
+import { homeFaq, globalSteps, markets } from '@/lib/global';
 import { homePageSchema } from '@/lib/schema';
 import { getProjects } from '@/lib/content';
 import { servicePages, serviceHref } from '@/lib/servicePages';
@@ -15,7 +15,6 @@ import FaqNotes from '@/components/FaqNotes';
 import ScreenWallHero from '@/components/hero/ScreenWallHero';
 import BrandGlobe from '@/components/globe/BrandGlobe';
 import MarketCards from '@/components/global/MarketCards';
-import BookCta from '@/components/global/BookCta';
 import StandOutShowcase from '@/components/StandOutShowcase';
 import ServiceDeck from '@/components/ServiceDeck';
 import AudienceGrid from '@/components/AudienceGrid';
@@ -95,26 +94,7 @@ export default async function Home() {
         <FaqNotes items={homeFaq} />
       </section>
 
-      <BookCta />
 
-      {/* WHAT IS BRANDZAHA — a short answer and key facts, attached to the footer */}
-      <section className="gl-aboutbar" aria-labelledby="what-is-brandzaha">
-        <div className="wrap gl-aboutbar__in">
-          <div className="gl-aboutbar__text">
-            <h2 className="gl-aboutbar__q" id="what-is-brandzaha">{about.q}</h2>
-            <p className="gl-aboutbar__a">{about.a}</p>
-            <details className="gl-aboutbar__more">
-              <summary>More about how we work</summary>
-              {about.more.map((t) => <p key={t}>{t}</p>)}
-            </details>
-          </div>
-          <dl className="gl-aboutbar__facts">
-            {about.facts.map(([k, v]) => (
-              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </section>
     </main>
   );
 }

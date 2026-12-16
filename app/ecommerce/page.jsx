@@ -8,7 +8,6 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import SwingHero from '@/components/SwingHero';
 import StandOutShowcase from '@/components/StandOutShowcase';
 import LaptopQueue from '@/components/work/LaptopQueue';
-import BookCta from '@/components/global/BookCta';
 
 export const metadata = {
   title: 'Shopify & E-commerce Development for UAE & US Brands',
@@ -89,7 +88,6 @@ export default function EcommercePage() {
         <FaqNotes items={faqs} />
       </section>
 
-      <BookCta title="Shake hands. We’ll build your store." formName="E-commerce: enquiry" pageUrl="/ecommerce" />
     </main>
   );
 }

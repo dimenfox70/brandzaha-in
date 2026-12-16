@@ -4,7 +4,6 @@ import { servicePages } from '@/lib/servicePages';
 import Reveal from '@/components/Reveal';
 import SplitText from '@/components/SplitText';
 import Icon from '@/components/Icon';
-import BookCta from '@/components/global/BookCta';
 import StandOutShowcase from '@/components/StandOutShowcase';
 import ServiceNotes from '@/components/global/ServiceNotes';
 import EngagementModels from '@/components/global/EngagementModels';
@@ -48,7 +47,6 @@ export default function Services() {
 
       <StandOutShowcase page="services" />
 
-      <BookCta formName="Services: enquiry" pageUrl="/services" />
     </main>
   );
 }

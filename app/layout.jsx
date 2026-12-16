@@ -5,6 +5,7 @@ import { site } from '@/lib/site';
 import { organizationSchema } from '@/lib/schema';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SiteClose from '@/components/global/SiteClose';
 import ChromeGate from '@/components/ChromeGate';
 import DeferredChrome from '@/components/DeferredChrome';
 import AgentTools from '@/components/AgentTools';
@@ -48,7 +49,7 @@ export default function RootLayout({ children }) {
         </ChromeGate>
           <ChromeGate><Header /></ChromeGate>
           {children}
-          <ChromeGate><Footer /></ChromeGate>
+          <ChromeGate><SiteClose /><Footer /></ChromeGate>
         <ChromeGate><DeferredChrome /></ChromeGate>
         <AgentTools />
       </body>

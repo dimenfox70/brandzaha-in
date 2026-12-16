@@ -11,7 +11,6 @@ import Icon from '@/components/Icon';
 import FaqNotes from '@/components/FaqNotes';
 import LaptopQueue from '@/components/work/LaptopQueue';
 import ChatWall from '@/components/ChatWall';
-import BookCta from './BookCta';
 import Flag from './Flag';
 import DeviceShowcase from './DeviceShowcase';
 
@@ -138,7 +137,6 @@ export default async function MarketPage({ m }) {
         <FaqNotes items={m.faq} />
       </section>
 
-      <BookCta title={`Shake hands on your ${m.name} project.`} formName={`${m.name}: enquiry`} pageUrl={`/${m.slug}`} />
     </main>
   );
 }
